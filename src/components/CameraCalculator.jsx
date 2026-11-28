@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Camera, Plane, Sliders, Copy, Check, Info, Sparkles, Layers, ShieldAlert } from 'lucide-react';
+import { Camera, Plane, Sliders, Copy, Check, Info, Sparkles, Layers, ShieldAlert, ZoomIn } from 'lucide-react';
 import { SONY_A6700_GUIDE, DJI_MINI_5_PRO_GUIDE, DAVINCI_CST_PRESETS } from '../data/gearGuides';
 
 export default function CameraCalculator() {
   const [activeTab, setActiveTab] = useState('camera'); // 'camera' | 'drone'
+  const [selectedFocal, setSelectedFocal] = useState(0); // index in focalRanges
   const [recordFps, setRecordFps] = useState(60);
   const [timelineFps, setTimelineFps] = useState(24);
-  const [lighting, setLighting] = useState('sunny'); // 'bright', 'sunny', 'overcast', 'sunset', 'night'
+  const [lighting, setLighting] = useState('sunny');
   const [copiedIndex, setCopiedIndex] = useState(null);
 
   // Shutter calculation based on 180-degree rule
@@ -21,16 +22,14 @@ export default function CameraCalculator() {
     }
   };
 
-  // Slow motion percentage
   const slowMoRatio = ((timelineFps / recordFps) * 100).toFixed(0);
   const isSlowMo = recordFps > timelineFps;
 
-  // DaVinci Retime recommendation
   const getRetimeAdvice = () => {
     if (recordFps === 60 && (timelineFps === 30 || timelineFps === 24 || timelineFps === 29.97)) {
       return {
         process: 'Nearest (o Clip Attributes 24/30p)',
-        desc: 'Tutti i fotogrammi reali esistono già nel file! Zero rendering, zero lag, fluidità 100% in tempo reale.'
+        desc: 'Tutti i fotogrammi reali a 60fps esistono già nel file! Zero rendering, zero lag, fluidità 100% in tempo reale.'
       };
     }
     if (recordFps === 120) {
@@ -40,26 +39,25 @@ export default function CameraCalculator() {
       };
     }
     return {
-      process: 'Optical Flow (solo se rallenti sotto il frame rate nativo)',
-      desc: 'Usalo con Enhanced Better solo per clip a 24p forzate a 12p.'
+      process: 'Optical Flow (solo per interpolazione)',
+      desc: 'Usalo solo se forzi clip 24p sotto il frame rate nativo.'
     };
   };
 
-  // ND filter advice
   const getNdAdvice = () => {
     switch (lighting) {
       case 'bright':
-        return { filter: 'ND64 (6 Stop)', use: 'Sole splendente in quota (Presolana, neve, rocce bianche) per mantenere F/2.8 a 1/50s ISO 800' };
+        return { filter: 'ND64 (55mm)', use: 'Sole splendente in quota (Presolana, neve, rocce bianche) a 18mm F/3.5 ISO 800' };
       case 'sunny':
-        return { filter: 'ND16 / ND32 (4-5 Stop)', use: 'Luce diurna piena in esterno, boschi aperti e laghi (Idro e Garda)' };
+        return { filter: 'ND16 / ND32 (55mm)', use: 'Luce diurna piena in esterno, boschi e laghi (Idro e Garda)' };
       case 'overcast':
-        return { filter: 'ND4 / ND8 (2-3 Stop)', use: 'Cielo nuvoloso soft, gole chiuse (Val Taleggio) o primi minuti dopo l\'alba' };
+        return { filter: 'ND4 / ND8 (55mm)', use: 'Cielo coperto morbido o primi minuti dopo l\'alba sui passi' };
       case 'sunset':
-        return { filter: 'Nessun ND o ND4 leggero', use: 'Golden hour e tramonto avanzato. Tieni F/1.8 - F/2.8 su Sony a6700' };
+        return { filter: 'Nessun ND o ND4 leggero', use: 'Golden hour e tramonto avanzato. Tieni 18mm a F/3.5' };
       case 'night':
-        return { filter: 'Nessun filtro ND', use: 'Usa il Secondo ISO Base Nativo a 2500 per pulizia assoluta del nero!' };
+        return { filter: 'Nessun filtro ND', use: 'Attiva il Secondo Base ISO a 2500: neri pulitissimi anche a 135mm F/5.6!' };
       default:
-        return { filter: 'ND16', use: 'Standard multifunzione' };
+        return { filter: 'ND16 (55mm)', use: 'Standard multifunzione' };
     }
   };
 
@@ -71,6 +69,7 @@ export default function CameraCalculator() {
 
   const retimeInfo = getRetimeAdvice();
   const ndInfo = getNdAdvice();
+  const currentFocalInfo = SONY_A6700_GUIDE.focalRanges[selectedFocal];
 
   return (
     <section id="setup" className="py-16 border-b border-carbon-800 bg-carbon-950">
@@ -79,18 +78,18 @@ export default function CameraCalculator() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
           <div>
             <div className="text-xs font-mono text-cinema-amber tracking-wider uppercase mb-2">
-              SEZIONE 1 • HARDWARE & COLOR PIPELINE
+              SEZIONE 1 • RIG UNICA OTTICA SONY 18-135MM & DRONE
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-neutral-100 font-sans">
-              Guida Camera, Drone & Calcolatore Shutter
+              Setup Sony a6700 + 18-135mm F3.5-5.6 OSS
             </h2>
           </div>
           <p className="mt-3 md:mt-0 text-sm text-neutral-400 font-mono max-w-md">
-            Configurazione ottimale per Sony a6700 (S-Log3) e DJI Mini 5 Pro (D-Log M) sincronizzati su DaVinci Resolve.
+            Guida definitiva per ottenere ogni inquadratura cinematografica (dal grandangolo al bokeh teleobiettivo) usando esclusivamente la tua ottica zoom Sony 18-135mm.
           </p>
         </div>
 
-        {/* Tab switch between Sony and DJI */}
+        {/* Tab switch */}
         <div className="flex border-b border-carbon-800 mb-8 space-x-4">
           <button
             onClick={() => setActiveTab('camera')}
@@ -101,7 +100,7 @@ export default function CameraCalculator() {
             }`}
           >
             <Camera className="w-4 h-4" />
-            <span>Sony Alpha 6700 Rig (S-Log3)</span>
+            <span>Sony a6700 + Obiettivo 18-135mm OSS</span>
           </button>
 
           <button
@@ -113,86 +112,112 @@ export default function CameraCalculator() {
             }`}
           >
             <Plane className="w-4 h-4" />
-            <span>DJI Mini 5 Pro Rig (D-Log M)</span>
+            <span>DJI Mini 5 Pro (4K 60p D-Log M)</span>
           </button>
         </div>
 
-        {/* Rig Cards */}
-        {activeTab === 'camera' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {/* Spec 1: Dual Native ISO */}
-            <div className="p-6 rounded-xl bg-carbon-900 border border-carbon-800 space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-                <span className="text-cinema-amber font-semibold">DUAL BASE ISO</span>
-                <span>CIRCUITO BSI</span>
+        {/* Sony 18-135mm Lens Masterclass Box */}
+        {activeTab === 'camera' && (
+          <div className="p-6 sm:p-8 rounded-2xl bg-carbon-900 border border-cinema-amber/40 mb-12 shadow-xl glow-amber">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Lens Image Column */}
+              <div className="lg:col-span-4 flex flex-col items-center">
+                <div className="relative rounded-xl overflow-hidden border border-carbon-700 bg-carbon-950 p-2 shadow-2xl">
+                  <img
+                    src="/cinema-storyboard-lab/images/lens_sony_18_135.jpg"
+                    alt="Sony E 18-135mm F3.5-5.6 OSS su a6700"
+                    className="w-full h-auto max-h-64 object-contain rounded-lg"
+                  />
+                  <div className="absolute bottom-4 left-4 right-4 p-2 rounded bg-carbon-950/90 backdrop-blur-md border border-carbon-700 text-center">
+                    <span className="text-xs font-mono text-cinema-amber font-semibold">
+                      SONY E 18-135mm F3.5-5.6 OSS
+                    </span>
+                    <div className="text-[10px] font-mono text-neutral-400">Filetto filtri: 55mm • Equiv. 27-202.5mm</div>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-lg font-bold text-neutral-100 font-sans">ISO 800 & ISO 2500</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Il sensore della Sony a6700 in S-Log3 cambia circuito a ISO 2500: ha <strong className="text-neutral-200">lo stesso identico rumore di fondo di ISO 800</strong>. Di giorno blocca la camera a ISO 800; di notte o al crepuscolo passa direttamente a 2500 senza toccare i valori intermedi (es. 1250 o 1600 hanno più rumore di 2500!).
-              </p>
-            </div>
 
-            {/* Spec 2: 10-bit 4:2:2 & Shutter */}
-            <div className="p-6 rounded-xl bg-carbon-900 border border-carbon-800 space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-                <span className="text-cinema-amber font-semibold">CODEC & REGOLA 180°</span>
-                <span>XAVC HS 4K</span>
-              </div>
-              <h3 className="text-lg font-bold text-neutral-100 font-sans">4K 10-bit 4:2:2 All-Intra</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Profondità colore a 10-bit con oltre 1 miliardo di colori. Per il motion blur naturale del cinema, l'otturatore (shutter) deve essere sempre il doppio del frame rate: <strong className="text-neutral-200">24fps → 1/50s</strong>, <strong className="text-neutral-200">60fps → 1/125s</strong>.
-              </p>
-            </div>
+              {/* Lens Masterclass Guide */}
+              <div className="lg:col-span-8 space-y-4">
+                <div className="flex items-center gap-2 text-xs font-mono text-cinema-amber">
+                  <Sparkles className="w-4 h-4" />
+                  <span>MASTERCLASS: COME OTTENERE QUALSIASI INQUADRATURA CON QUESTA LENTE</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-neutral-100 font-sans">
+                  Dalla Parete della Presolana al Bokeh nei Primi Piani
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-300 font-sans leading-relaxed">
+                  Non hai bisogno di cambiare obiettivo: con la gamma focale da 18mm a 135mm hai un'escursione ottica da <strong>27mm (grandangolo)</strong> fino a <strong>202.5mm (super-teleobiettivo)</strong>.
+                </p>
 
-            {/* Spec 3: Lenti Consigliate */}
-            <div className="p-6 rounded-xl bg-carbon-900 border border-carbon-800 space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-                <span className="text-cinema-amber font-semibold">PARCO OTTICHE</span>
-                <span>E-MOUNT APS-C</span>
+                {/* Interactive Focal Range Selector */}
+                <div className="pt-2">
+                  <div className="text-xs font-mono text-neutral-400 mb-2">SELEZIONA LA FOCALE SULLA GHIERA DELLO ZOOM:</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+                    {SONY_A6700_GUIDE.focalRanges.map((focal, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setSelectedFocal(idx)}
+                        className={`p-2.5 rounded-lg text-left border transition font-mono ${
+                          selectedFocal === idx
+                            ? 'bg-cinema-amber text-carbon-950 border-cinema-amber font-bold shadow'
+                            : 'bg-carbon-850 text-neutral-300 border-carbon-700 hover:border-neutral-500'
+                        }`}
+                      >
+                        <div className="text-xs">{focal.range}</div>
+                        <div className="text-[10px] opacity-80">{focal.aperture}</div>
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Dynamic Technical Advice for Selected Focal */}
+                  <div className="p-4 rounded-xl bg-carbon-950 border border-carbon-800 space-y-2 font-mono text-xs">
+                    <div className="flex items-center justify-between text-cinema-amber">
+                      <span className="font-semibold uppercase">{currentFocalInfo.role}</span>
+                      <span className="text-neutral-400">Apertura: {currentFocalInfo.aperture}</span>
+                    </div>
+                    <p className="text-neutral-300 font-sans text-xs leading-relaxed">
+                      {currentFocalInfo.technique}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Golden Rule for Low Light & Bokeh */}
+                <div className="p-3.5 rounded-lg bg-carbon-850 border border-cinema-cyan/40 text-xs font-mono text-neutral-300 flex items-start gap-2.5">
+                  <Info className="w-4 h-4 text-cinema-cyan shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-cinema-cyan">La Regola dei 2500 ISO:</strong> Quando zummi a 135mm il diaframma chiude a F/5.6. Di sera o al tramonto, <strong>attiva istantaneamente il 2° Base ISO a 2500</strong> sulla Sony a6700: il sensore scatterà a zero rumore, permettendoti riprese nitide e bokeh cinematografico anche con F/5.6!
+                  </div>
+                </div>
               </div>
-              <h3 className="text-lg font-bold text-neutral-100 font-sans">Ottiche Prime & Zoom</h3>
-              <ul className="text-xs text-neutral-400 space-y-1.5 font-mono">
-                <li>• <span className="text-neutral-200 font-semibold">Sony 11mm F1.8:</span> Panoramiche immense e scale contrast</li>
-                <li>• <span className="text-neutral-200 font-semibold">Sigma 18-50mm F2.8:</span> Tuttofare da camminata</li>
-                <li>• <span className="text-neutral-200 font-semibold">Sigma 56mm F1.4:</span> Ritratti intimi con Sabrina e bokeh</li>
-              </ul>
             </div>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {/* Drone Spec 1 */}
+        )}
+
+        {/* Drone Specs if Drone tab selected */}
+        {activeTab === 'drone' && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div className="p-6 rounded-xl bg-carbon-900 border border-carbon-800 space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-                <span className="text-cinema-cyan font-semibold">PROFILO COLORE</span>
-                <span>10-BIT D-LOG M</span>
-              </div>
-              <h3 className="text-lg font-bold text-neutral-100 font-sans">D-Log M 4K 60fps</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Registra sempre in 4K 60fps D-Log M. Con la timeline di DaVinci a 24fps o 30fps otterrai uno slow motion al 40-50% ultra-fluido, eliminando qualunque vibrazione o folata di vento ad alta quota.
+              <div className="text-xs font-mono text-cinema-cyan font-semibold">PROFILO 10-BIT D-LOG M</div>
+              <h3 className="text-lg font-bold text-neutral-100 font-sans">4K 60fps con Shutter a 1/120s</h3>
+              <p className="text-xs text-neutral-400 leading-relaxed font-sans">
+                Registra sempre a 60fps in D-Log M. Rallentato sulla timeline di DaVinci a 24fps o 30fps otterrai movimenti d'aria fluttuanti e fluidi, senza scatti e senza vento.
               </p>
             </div>
 
-            {/* Drone Spec 2 */}
             <div className="p-6 rounded-xl bg-carbon-900 border border-carbon-800 space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-                <span className="text-cinema-cyan font-semibold">MODALITÀ CINE</span>
-                <span>VELOCITÀ RIDOTTA</span>
-              </div>
-              <h3 className="text-lg font-bold text-neutral-100 font-sans">Movimenti a un Solo Asse</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Imposta la modalità di volo su <strong className="text-neutral-200">Cine</strong>. Evita di combinare rotazione (yaw) e traslazione insieme: muovi il drone in linea retta pura oppure solo in discesa verticale (90° zenitale) per un'estetica solenne da grande produzione.
+              <div className="text-xs font-mono text-cinema-cyan font-semibold">MOVIMENTO MONUMENTALE</div>
+              <h3 className="text-lg font-bold text-neutral-100 font-sans">Volo Lineare o 90° Nadir</h3>
+              <p className="text-xs text-neutral-400 leading-relaxed font-sans">
+                Evita di combinare rotazione e traslazione insieme: per lo stile epico di Villeneuve o Nolan, vola dritto lungo la cresta oppure scendi verticalmente a 90° sui tornanti del Vivione.
               </p>
             </div>
 
-            {/* Drone Spec 3 */}
             <div className="p-6 rounded-xl bg-carbon-900 border border-carbon-800 space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-                <span className="text-cinema-cyan font-semibold">GESTIONE ND</span>
-                <span>OTTURATORE BLOCCATO</span>
-              </div>
-              <h3 className="text-lg font-bold text-neutral-100 font-sans">Filtri ND8, ND16, ND32</h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Il Mini 5 Pro ha un diaframma fisso F/1.7. Senza filtri ND la camera salirebbe a 1/2000s rendendo il video a scatti. Monta un filtro ND per forzare l'otturatore a 1/120s a 60fps.
+              <div className="text-xs font-mono text-cinema-cyan font-semibold">FILTRI ND DRONE</div>
+              <h3 className="text-lg font-bold text-neutral-100 font-sans">Diaframma Fisso F/1.7</h3>
+              <p className="text-xs text-neutral-400 leading-relaxed font-sans">
+                Il drone ha diaframma fisso F/1.7: senza filtri ND la camera salirebbe a 1/2000s rendendo il video scattoso. Monta ND16 o ND32 per mantenere 1/120s.
               </p>
             </div>
           </div>
@@ -205,13 +230,12 @@ export default function CameraCalculator() {
               <Sliders className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-neutral-100 font-sans">Calcolatore Interattivo Cinema & Shutter</h3>
+              <h3 className="text-xl font-bold text-neutral-100 font-sans">Calcolatore Cinema: Shutter, Slow-Mo & Filtro ND (55mm)</h3>
               <p className="text-xs text-neutral-400 font-mono">Calcola istantaneamente Shutter Speed, Slow-Mo % e Retime per DaVinci Resolve</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            {/* Input 1: Recording FPS */}
             <div>
               <label className="block text-xs font-mono text-neutral-400 mb-2 uppercase">1. FPS DI RIPRESA (CAMERA/DRONE)</label>
               <div className="grid grid-cols-3 gap-2">
@@ -234,7 +258,6 @@ export default function CameraCalculator() {
               </p>
             </div>
 
-            {/* Input 2: Timeline FPS */}
             <div>
               <label className="block text-xs font-mono text-neutral-400 mb-2 uppercase">2. TIMELINE PROGETTO (DAVINCI)</label>
               <div className="grid grid-cols-2 gap-2">
@@ -257,7 +280,6 @@ export default function CameraCalculator() {
               </p>
             </div>
 
-            {/* Input 3: Condizione di Luce */}
             <div>
               <label className="block text-xs font-mono text-neutral-400 mb-2 uppercase">3. CONDIZIONE DI LUCE ESTERNA</label>
               <select
@@ -271,7 +293,7 @@ export default function CameraCalculator() {
                 <option value="sunset">Golden Hour / Tramonto (Vivione)</option>
                 <option value="night">Notturna / Vicoli storici (Clusone)</option>
               </select>
-              <p className="text-[11px] text-neutral-500 font-mono mt-1.5">Calcola il filtro ND e il profilo ISO ottimale</p>
+              <p className="text-[11px] text-neutral-500 font-mono mt-1.5">Filtro ND diametro 55mm raccomandato</p>
             </div>
           </div>
 
@@ -280,7 +302,7 @@ export default function CameraCalculator() {
             <div>
               <div className="text-[10px] text-neutral-400 uppercase">SHUTTER SPEED (180°)</div>
               <div className="text-lg font-bold text-cinema-amber mt-1">{calculateShutter(recordFps)}</div>
-              <div className="text-[10px] text-neutral-500 mt-0.5">Angolo di otturatore filmico</div>
+              <div className="text-[10px] text-neutral-500 mt-0.5">Motion blur naturale del cinema</div>
             </div>
 
             <div>
@@ -292,7 +314,7 @@ export default function CameraCalculator() {
             </div>
 
             <div>
-              <div className="text-[10px] text-neutral-400 uppercase">FILTRO ND CONSIGLIATO</div>
+              <div className="text-[10px] text-neutral-400 uppercase">FILTRO ND CONSIGLIATO (55MM)</div>
               <div className="text-sm font-bold text-neutral-200 mt-1">{ndInfo.filter}</div>
               <div className="text-[10px] text-neutral-500 mt-0.5">{ndInfo.use}</div>
             </div>
@@ -310,7 +332,7 @@ export default function CameraCalculator() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-xl font-bold text-neutral-100 font-sans">DaVinci Resolve CST Cheat-Sheet</h3>
-              <p className="text-xs text-neutral-400 font-mono">Parametri esatti per DaVinci Wide Gamut / Intermediate verso Rec.709 Gamma 2.2 / 2.4</p>
+              <p className="text-xs text-neutral-400 font-mono">Parametri esatti per DaVinci Wide Gamut / Intermediate verso Rec.709 Gamma 2.4 (Cinema) o Gamma 2.2 (Web)</p>
             </div>
             <span className="text-xs font-mono px-2.5 py-1 rounded bg-carbon-800 text-neutral-400 border border-carbon-700">
               1-CLICK COPY

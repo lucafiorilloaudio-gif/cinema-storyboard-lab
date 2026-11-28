@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Grid, Crosshair, Crop, Download, Camera, Compass, MapPin, Sun, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Grid, Crosshair, Download, Camera, Compass, MapPin, Sun, Sparkles, ChevronLeft, ChevronRight, HelpCircle, Lightbulb, Aperture, Eye } from 'lucide-react';
 
 export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
   const [showRuleOfThirds, setShowRuleOfThirds] = useState(true);
@@ -9,9 +9,9 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
   if (!storyboard) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-carbon-950/90 backdrop-blur-xl p-2 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-carbon-950/92 backdrop-blur-xl p-2 sm:p-6 overflow-y-auto">
       {/* Container Card */}
-      <div className="relative w-full max-w-6xl rounded-2xl bg-carbon-900 border border-carbon-700 shadow-2xl overflow-hidden flex flex-col lg:flex-row my-auto">
+      <div className="relative w-full max-w-6xl rounded-2xl bg-carbon-900 border border-carbon-700 shadow-2xl overflow-hidden flex flex-col lg:flex-row my-auto max-h-[92vh]">
         {/* Close Button Top Right */}
         <button
           onClick={onClose}
@@ -21,7 +21,7 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
           <X className="w-5 h-5" />
         </button>
 
-        {/* Left Side: Visual Composition Stage */}
+        {/* Left Side: Real Photo Canvas & Overlays */}
         <div className="relative lg:w-7/12 bg-carbon-950 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-carbon-800 p-4 sm:p-6">
           {/* Top Controls Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-carbon-800 text-xs font-mono text-neutral-400">
@@ -33,7 +33,6 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
 
             {/* Overlay Switches */}
             <div className="flex items-center gap-1.5">
-              {/* Rule of Thirds Toggle */}
               <button
                 onClick={() => setShowRuleOfThirds(!showRuleOfThirds)}
                 className={`px-2.5 py-1 rounded text-[11px] font-mono border flex items-center gap-1.5 transition ${
@@ -47,7 +46,6 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
                 <span>Terzi</span>
               </button>
 
-              {/* Center Crosshair Toggle */}
               <button
                 onClick={() => setShowCenterCrosshair(!showCenterCrosshair)}
                 className={`px-2.5 py-1 rounded text-[11px] font-mono border flex items-center gap-1.5 transition ${
@@ -55,13 +53,12 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
                     ? 'bg-cinema-amber/20 border-cinema-amber text-cinema-amber'
                     : 'bg-carbon-900 border-carbon-700 text-neutral-400 hover:text-neutral-200'
                 }`}
-                title="Simmetria Centrale (Villeneuve / Nolan Center Crosshair)"
+                title="Simmetria Centrale (Croce di Mirino)"
               >
                 <Crosshair className="w-3.5 h-3.5" />
                 <span>Centro</span>
               </button>
 
-              {/* Aspect Ratio Switcher */}
               <div className="flex items-center ml-1 border border-carbon-700 rounded overflow-hidden">
                 {['2.39:1', '2.00:1', '16:9'].map((ratio) => (
                   <button
@@ -80,9 +77,8 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
             </div>
           </div>
 
-          {/* Canvas Display with Live Overlays */}
+          {/* Photo Display Stage with Live Overlays */}
           <div className="relative my-auto py-4 flex items-center justify-center">
-            {/* Aspect Ratio Box Container */}
             <div
               className={`relative w-full overflow-hidden rounded-lg bg-black shadow-2xl transition-all duration-300 ${
                 aspectRatio === '2.39:1'
@@ -92,18 +88,20 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
                   : 'aspect-[16/9]'
               }`}
             >
-              {/* Standalone SVG artwork */}
-              {storyboard.svg}
+              {/* Real Photographic Image */}
+              <img
+                src={storyboard.image}
+                alt={storyboard.title}
+                className="w-full h-full object-cover select-none"
+              />
 
               {/* Rule of Thirds Grid Overlay */}
               {showRuleOfThirds && (
                 <div className="absolute inset-0 pointer-events-none select-none">
-                  {/* Vertical lines */}
-                  <div className="absolute top-0 bottom-0 left-1/3 border-r border-cinema-cyan/40 border-dashed" />
-                  <div className="absolute top-0 bottom-0 left-2/3 border-r border-cinema-cyan/40 border-dashed" />
-                  {/* Horizontal lines */}
-                  <div className="absolute left-0 right-0 top-1/3 border-b border-cinema-cyan/40 border-dashed" />
-                  <div className="absolute left-0 right-0 top-2/3 border-b border-cinema-cyan/40 border-dashed" />
+                  <div className="absolute top-0 bottom-0 left-1/3 border-r border-cinema-cyan/50 border-dashed" />
+                  <div className="absolute top-0 bottom-0 left-2/3 border-r border-cinema-cyan/50 border-dashed" />
+                  <div className="absolute left-0 right-0 top-1/3 border-b border-cinema-cyan/50 border-dashed" />
+                  <div className="absolute left-0 right-0 top-2/3 border-b border-cinema-cyan/50 border-dashed" />
                   {/* 4 Golden Intersection Points */}
                   <div className="absolute top-1/3 left-1/3 w-2 h-2 -ml-1 -mt-1 rounded-full bg-cinema-cyan shadow-[0_0_8px_#06b6d4]" />
                   <div className="absolute top-1/3 left-2/3 w-2 h-2 -ml-1 -mt-1 rounded-full bg-cinema-cyan shadow-[0_0_8px_#06b6d4]" />
@@ -115,20 +113,20 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
               {/* Center Crosshair Overlay */}
               {showCenterCrosshair && (
                 <div className="absolute inset-0 pointer-events-none select-none flex items-center justify-center">
-                  <div className="w-full border-b border-cinema-amber/50" />
-                  <div className="h-full border-r border-cinema-amber/50 absolute" />
-                  <div className="w-6 h-6 rounded-full border border-cinema-amber/80 absolute flex items-center justify-center">
+                  <div className="w-full border-b border-cinema-amber/60" />
+                  <div className="h-full border-r border-cinema-amber/60 absolute" />
+                  <div className="w-6 h-6 rounded-full border border-cinema-amber/90 absolute flex items-center justify-center">
                     <div className="w-1.5 h-1.5 rounded-full bg-cinema-amber" />
                   </div>
                 </div>
               )}
 
-              {/* Film Aspect Letterbox Borders if in 2.39:1 */}
+              {/* Anamorphic Scope Borders */}
               <div className="absolute inset-0 border border-carbon-700/30 pointer-events-none" />
             </div>
           </div>
 
-          {/* Bottom Bar: Prev / Next & Download */}
+          {/* Bottom Navigation */}
           <div className="flex items-center justify-between pt-3 border-t border-carbon-800 text-xs font-mono">
             <div className="flex items-center gap-2">
               <button
@@ -148,20 +146,21 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
             </div>
 
             <a
-              href={`/cinema-storyboard-lab/storyboards/${storyboard.id}.svg`}
-              download={`${storyboard.id}.svg`}
+              href={storyboard.image}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-3 py-1.5 rounded bg-carbon-850 hover:bg-carbon-800 text-cinema-amber border border-carbon-700 hover:border-cinema-amber/40 flex items-center gap-1.5 transition"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>Scarica Tavola SVG</span>
+              <Eye className="w-3.5 h-3.5" />
+              <span>Apri Foto Originale HD</span>
             </a>
           </div>
         </div>
 
-        {/* Right Side: Directorial Notes & Camera Specs */}
-        <div className="lg:w-5/12 p-6 sm:p-8 space-y-6 overflow-y-auto max-h-[85vh] bg-carbon-900">
+        {/* Right Side: Detailed "Come si Ottiene" & Gear Guide */}
+        <div className="lg:w-5/12 p-6 sm:p-8 space-y-5 overflow-y-auto max-h-[85vh] bg-carbon-900">
           <div>
-            <div className="text-[11px] font-mono text-cinema-cyan uppercase tracking-wider mb-1">
+            <div className="text-[11px] font-mono text-cinema-cyan uppercase tracking-wider mb-1 font-semibold">
               {storyboard.categoryLabel}
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-neutral-100 font-sans leading-snug">
@@ -169,25 +168,40 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
             </h3>
           </div>
 
-          {/* Directorial Vision */}
-          <div className="p-4 rounded-xl bg-carbon-950 border border-carbon-800 space-y-2">
-            <div className="text-xs font-mono text-cinema-amber flex items-center gap-1.5 font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>NOTA REGISTICA & ATMOSFERA</span>
+          {/* Core Instruction: Come si ottiene sul set */}
+          <div className="p-4 rounded-xl bg-carbon-950 border border-cinema-amber/40 space-y-2 glow-amber">
+            <div className="text-xs font-mono text-cinema-amber flex items-center gap-1.5 font-bold">
+              <HelpCircle className="w-4 h-4" />
+              <span>COME SI OTTIENE CON LA SONY A6700 + 18-135MM:</span>
             </div>
-            <p className="text-xs text-neutral-300 leading-relaxed font-sans">
-              {storyboard.directorNote}
+            <p className="text-xs text-neutral-200 leading-relaxed font-sans">
+              {storyboard.howToAchieve}
             </p>
           </div>
 
-          {/* Technical Specs List */}
-          <div className="space-y-3 font-mono text-xs">
+          {/* Technical Specs Breakdown */}
+          <div className="space-y-2.5 font-mono text-xs">
             <div className="flex items-start gap-3 p-3 rounded-lg bg-carbon-850 border border-carbon-800">
-              <Camera className="w-4 h-4 text-cinema-amber shrink-0 mt-0.5" />
+              <Aperture className="w-4 h-4 text-cinema-amber shrink-0 mt-0.5" />
               <div>
-                <div className="text-neutral-400 text-[10px] uppercase">FOCALE & OTTICA (SONY A6700)</div>
-                <div className="text-neutral-100 font-semibold">{storyboard.focalLength}</div>
-                <div className="text-neutral-400 text-[11px] mt-0.5">{storyboard.lensChoice} • Diaframma {storyboard.aperture}</div>
+                <div className="text-neutral-400 text-[10px] uppercase">GHIERA ZOOM & DIAFRAMMA</div>
+                <div className="text-neutral-100 font-semibold">{storyboard.focalLengthOn18135} • Diaframma {storyboard.aperture}</div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 p-3 rounded-lg bg-carbon-850 border border-carbon-800">
+              <Camera className="w-4 h-4 text-cinema-cyan shrink-0 mt-0.5" />
+              <div>
+                <div className="text-neutral-400 text-[10px] uppercase">ISO & SHUTTER (S-LOG3)</div>
+                <div className="text-neutral-100 font-semibold">{storyboard.isoSetting} • Shutter {storyboard.shutter}</div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 p-3 rounded-lg bg-carbon-850 border border-carbon-800">
+              <Lightbulb className="w-4 h-4 text-cinema-amber shrink-0 mt-0.5" />
+              <div>
+                <div className="text-neutral-400 text-[10px] uppercase">SCHEMA LUCI & ILLUMINAZIONE</div>
+                <div className="text-neutral-300 text-[11px] leading-relaxed">{storyboard.lighting}</div>
               </div>
             </div>
 
@@ -195,7 +209,7 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
               <Compass className="w-4 h-4 text-cinema-cyan shrink-0 mt-0.5" />
               <div>
                 <div className="text-neutral-400 text-[10px] uppercase">MOVIMENTO CAMERA / DRONE</div>
-                <div className="text-neutral-100 font-semibold">{storyboard.cameraMovement}</div>
+                <div className="text-neutral-200 font-semibold">{storyboard.cameraMovement}</div>
               </div>
             </div>
 
@@ -203,17 +217,20 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
               <MapPin className="w-4 h-4 text-cinema-amber shrink-0 mt-0.5" />
               <div>
                 <div className="text-neutral-400 text-[10px] uppercase">LOCATION CONSIGLIATA</div>
-                <div className="text-neutral-100 font-semibold">{storyboard.location}</div>
+                <div className="text-neutral-200 text-[11px]">{storyboard.location}</div>
               </div>
             </div>
+          </div>
 
-            <div className="flex items-start gap-3 p-3 rounded-lg bg-carbon-850 border border-carbon-800">
-              <Sun className="w-4 h-4 text-cinema-cyan shrink-0 mt-0.5" />
-              <div>
-                <div className="text-neutral-400 text-[10px] uppercase">METEO & LUCE IDEALE</div>
-                <div className="text-neutral-200 text-[11px]">{storyboard.idealLight}</div>
-              </div>
+          {/* Directorial Note */}
+          <div className="p-3.5 rounded-lg bg-carbon-850 border border-carbon-800 space-y-1 font-sans text-xs">
+            <div className="text-[10px] font-mono text-cinema-cyan uppercase font-semibold flex items-center gap-1">
+              <Sparkles className="w-3 h-3" />
+              <span>Intenzione Registica:</span>
             </div>
+            <p className="text-neutral-300 leading-relaxed text-[11px]">
+              {storyboard.directorNote}
+            </p>
           </div>
         </div>
       </div>

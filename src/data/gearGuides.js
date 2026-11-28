@@ -1,24 +1,50 @@
 export const SONY_A6700_GUIDE = {
-  name: "Sony Alpha 6700",
-  type: "Cinema Mirrorless Super35 / APS-C",
-  sensor: "26.0 MP Exmor R BSI CMOS (6K oversampling to 4K)",
-  colorProfile: "S-Log3 / S-Gamut3.Cine (14+ stops di gamma dinamica)",
+  name: "Sony Alpha 6700 + Sony E 18-135mm F3.5-5.6 OSS",
+  type: "Cinema Setup APS-C All-In-One (Unica Ottica Tuttofare)",
+  lensModel: "Sony E 18-135mm F3.5-5.6 OSS (Focale FF Equivalente: 27mm - 202.5mm)",
+  filterDiameter: "Filettatura Filtri: 55mm",
+  colorProfile: "S-Log3 / S-Gamut3.Cine (14+ stops di gamma dinamica a 10-bit 4:2:2)",
   dualBaseISO: {
-    base1: { iso: 800, use: "Luce diurna / esterni soleggiati con filtro ND4/ND8/ND16" },
-    base2: { iso: 2500, use: "Notturna / interni a lume di candela / ora blu (stesso identico rapporto segnale/rumore del base 800)" }
+    base1: { 
+      iso: 800, 
+      use: "Luce diurna piena in esterno. Usalo a 18mm F/3.5 per panorami e campi larghi con filtro ND4 o ND8." 
+    },
+    base2: { 
+      iso: 2500, 
+      use: "Notturna, interni al buio e riprese teleobiettivo (70-135mm F/5.6). Passando a ISO 2500 compensi l'apertura F/5.6 ottenendo un'immagine pulita a zero rumore!" 
+    }
   },
-  bitDepth: "10-bit 4:2:2 All-Intra (XAVC S-I 4K) o Long GOP (XAVC HS 4K H.265)",
-  shutterRule: "Regola dei 180°: tempo di scatto sempre doppio rispetto al frame rate (es. 24p → 1/50s, 60p → 1/125s, 120p → 1/250s)",
-  recommendedLenses: [
-    { name: "Sony E 11mm F1.8", type: "Ultra-Wide", eq: "16.5mm FF", role: "Panorami monumentali, valli, cieli immensi" },
-    { name: "Sigma 18-50mm F2.8 DC DN", type: "Standard Zoom", eq: "27-75mm FF", role: "Flessibilità rapida, paesaggi e mezze figure" },
-    { name: "Sigma 30mm F1.4 DC DN", type: "Standard Prime", eq: "45mm FF", role: "Prospettiva naturale dell'occhio umano, bokeh profondo" },
-    { name: "Sigma 56mm F1.4 DC DN", type: "Portrait Tele", eq: "84mm FF", role: "Primi piani intimi, compressione prospettica dello sfondo" }
+  focalRanges: [
+    {
+      range: "18mm (Equiv. 27mm)",
+      aperture: "F/3.5 (Massima apertura dell'ottica)",
+      role: "Campi Lunghi, Scale Contrast, Architettura e Interni",
+      technique: "Usalo per le inquadrature ampie di stanze buie (come la reference REF-01) o per la grandiosità della Presolana. A 18mm hai la massima luminosità (F/3.5) e una profondità di campo estesa."
+    },
+    {
+      range: "35mm (Equiv. 52.5mm)",
+      aperture: "F/4.0",
+      role: "Visione Naturale dell'Occhio Umano (David Fincher / Nolan)",
+      technique: "La focale perfetta per camminate, vicoli storici e inquadrature medie a figura intera. Prospettiva neutra senza distorsioni grandangolari."
+    },
+    {
+      range: "50mm - 70mm (Equiv. 75-105mm)",
+      aperture: "F/4.5 - F/5.0",
+      role: "Mezzi Primi Piani (MCU), Over-The-Shoulder e Ritratti di Sabrina",
+      technique: "Elimina ogni distorsione del viso rendendo i lineamenti armoniosi ed eleganti. Ottimo per inquadrature laterali alla porta (come la reference REF-03)."
+    },
+    {
+      range: "100mm - 135mm (Equiv. 150-202.5mm)",
+      aperture: "F/5.6",
+      role: "Compressione Spaziale Estrema & Bokeh Cinematografico",
+      technique: "IL SEGRETO DEL BOKEH CON IL 18-135mm: Anche se il diaframma è F/5.6, impostando la focale a 135mm e posizionando il soggetto a 2-3 metri con lo sfondo lontano a 15-20 metri, la compressione ottica del teleobiettivo produce uno sfondo completamente sfuocato e vellutato! Di notte attiva ISO 2500."
+    }
   ],
+  stabilization: "Doppia Stabilizzazione Attiva: Optical SteadyShot (OSS) integrato nella lente + IBIS del sensore a 5 assi della a6700 per riprese a mano libera fluide senza gimbal.",
   ndGuide: [
-    { name: "ND4 (2 Stop)", scenario: "Alba, crepuscolo, giornate invernali coperte" },
-    { name: "ND8 / ND16 (3-4 Stop)", scenario: "Luce pomeridiana, boschi e gole montane" },
-    { name: "ND32 / ND64 (5-6 Stop)", scenario: "Sole pieno estivo, neve in quota sulla Presolana" }
+    { name: "Filtro ND4 / ND8 (Filetto 55mm)", scenario: "Alba, tramonto, giornate invernali coperte o boschi montani a 1/50s" },
+    { name: "Filtro ND16 / ND32 (Filetto 55mm)", scenario: "Luce solare diurna sui laghi (Idro/Garda) e valli aperte a ISO 800" },
+    { name: "Filtro ND64 (Filetto 55mm)", scenario: "Sole a picco in quota sui passi alpini (Presolana, Vivione, San Marco)" }
   ]
 };
 
@@ -35,7 +61,7 @@ export const DJI_MINI_5_PRO_GUIDE = {
   ],
   rulesAndTips: [
     "Usa sempre filtri ND (ND8, ND16, ND32) per bloccare l'otturatore a 1/120s a 60fps",
-    "Evita movimenti di camera simultanei (es. evita yaw + roll insieme; muovi un solo asse alla volta per eleganza cinematografica)",
+    "Evita movimenti di camera simultanei: muovi il drone su un solo asse (rettilineo puro o 90° Nadir) per monumentalità cinematografica",
     "Vola vicino a elementi di primo piano (rocce, cime degli alberi) per generare parallasse visivo e velocità cinematografica",
     "Monitora sempre il vento di cresta sui passi alpini (Presolana, Vivione, San Marco)"
   ]
