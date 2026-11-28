@@ -1,0 +1,12 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" width="800" height="450">
+  
+  <rect width="800" height="450" fill="#06080d"/>
+  <polygon points="0,450 320,0 480,0 800,450" fill="#111827"/>
+  <line x1="400" y1="0" x2="400" y2="450" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="8 6"/>
+  
+  <polygon points="120,450 340,0 370,0 180,450" fill="#1f2937" opacity="0.7"/>
+  <polygon points="680,450 460,0 430,0 620,450" fill="#1f2937" opacity="0.7"/>
+  
+  <polygon points="370,0 430,0 450,180 350,180" fill="#0284c7" opacity="0.3"/>
+  <text x="400" y="420" fill="#94a3b8" fontSize="11" fontFamily="monospace" textAnchor="middle" letterSpacing="4">ONE-POINT PERSPECTIVE CONVERGENCE</text>
+</svg>

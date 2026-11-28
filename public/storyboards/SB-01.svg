@@ -1,0 +1,41 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" width="800" height="450">
+  <defs>
+    <linearGradient id="sky01" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stopColor="#080c14"/>
+      <stop offset="60%" stopColor="#1a2232"/>
+      <stop offset="100%" stopColor="#323b4c"/>
+    </linearGradient>
+    <radialGradient id="sun01" cx="0.4" cy="0.35" r="0.6">
+      <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.45"/>
+      <stop offset="40%" stopColor="#f59e0b" stopOpacity="0.15"/>
+      <stop offset="100%" stopColor="#f59e0b" stopOpacity="0"/>
+    </radialGradient>
+    <linearGradient id="mountain01" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stopColor="#0d1117"/>
+      <stop offset="100%" stopColor="#05070a"/>
+    </linearGradient>
+    <linearGradient id="mist01" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stopColor="#94a3b8" stopOpacity="0"/>
+      <stop offset="50%" stopColor="#94a3b8" stopOpacity="0.35"/>
+      <stop offset="100%" stopColor="#94a3b8" stopOpacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky01)"/>
+  <rect width="800" height="450" fill="url(#sun01)"/>
+  
+  <polygon points="120,450 280,110 390,180 540,70 680,240 800,450" fill="#131922"/>
+  <polygon points="280,110 340,450 200,450" fill="#0d1219" opacity="0.6"/>
+  <polygon points="540,70 590,450 480,450" fill="#0b0e14" opacity="0.8"/>
+  
+  <polygon points="0,450 180,260 380,310 600,240 800,340 800,450" fill="url(#mountain01)"/>
+  
+  <rect x="0" y="220" width="800" height="110" fill="url(#mist01)"/>
+  
+  <polygon points="280,450 360,370 470,390 530,450" fill="#070a0e"/>
+  
+  <circle cx="410" cy="362" r="3" fill="#f8fafc"/>
+  <line x1="410" y1="365" x2="410" y2="385" stroke="#f8fafc" stroke-width="2.5"/>
+  <line x1="405" y1="372" x2="415" y2="372" stroke="#f8fafc" stroke-width="2"/>
+  
+  <line x1="0" y1="160" x2="800" y2="160" stroke="#06b6d4" stroke-width="1" stroke-opacity="0.35"/>
+</svg>

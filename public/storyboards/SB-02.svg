@@ -1,0 +1,23 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" width="800" height="450">
+  <defs>
+    <linearGradient id="dustSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stopColor="#1e1810"/>
+      <stop offset="50%" stopColor="#3d2c18"/>
+      <stop offset="100%" stopColor="#684a28"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#dustSky)"/>
+  
+  <polygon points="340,450 360,40 440,40 460,450" fill="#0f0c08"/>
+  <polygon points="360,40 375,450 340,450" fill="#080604" opacity="0.8"/>
+  
+  <rect x="0" y="240" width="800" height="210" fill="#78350f" opacity="0.35"/>
+  
+  <polygon points="0,450 800,450 800,410 0,390" fill="#140f09"/>
+  
+  <circle cx="280" cy="385" r="2.5" fill="#fef3c7"/>
+  <line x1="280" y1="388" x2="280" y2="405" stroke="#fef3c7" stroke-width="2"/>
+  <line x1="280" y1="392" x2="274" y2="400" stroke="#fef3c7" stroke-width="1.5"/>
+  
+  <line x1="0" y1="370" x2="800" y2="370" stroke="#06b6d4" stroke-width="0.8" stroke-opacity="0.4"/>
+</svg>

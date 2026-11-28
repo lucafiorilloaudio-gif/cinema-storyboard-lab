@@ -1,0 +1,15 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" width="800" height="450">
+  
+  <rect width="800" height="450" fill="#0a0705"/>
+  
+  <linearGradient id="duskGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stopColor="#451a03"/>
+    <stop offset="60%" stopColor="#9a3412"/>
+    <stop offset="100%" stopColor="#d97706"/>
+  </linearGradient>
+  <rect x="0" y="80" width="800" height="370" fill="url(#duskGrad)" opacity="0.4"/>
+  
+  <path d="M 280,450 C 280,390 320,350 350,330 C 370,315 375,290 370,270 C 365,245 350,235 345,210 C 340,185 360,150 400,150 C 450,150 470,180 470,220 C 470,240 460,250 465,260 C 475,265 490,265 480,285 C 465,300 460,310 475,340 C 495,380 520,410 540,450 Z" fill="#050302"/>
+  
+  <path d="M 400,150 C 445,150 468,180 468,220 C 468,238 458,248 463,258 C 473,263 487,263 478,283 C 464,298 458,308 473,338" stroke="#fbbf24" stroke-width="3" fill="none" opacity="0.85"/>
+</svg>
