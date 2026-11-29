@@ -7,6 +7,7 @@ import LightboxModal from './components/LightboxModal';
 import ShortFilmsSection from './components/ShortFilmsSection';
 import SoundDesignSection from './components/SoundDesignSection';
 import Footer from './components/Footer';
+import MobileBottomDock from './components/MobileBottomDock';
 import { STORYBOARD_ITEMS } from './data/storyboards';
 
 export default function App() {
@@ -57,7 +58,7 @@ export default function App() {
       <Navbar activeSection={activeSection} setActiveSection={setActiveSection} />
 
       {/* Main Content Area */}
-      <main className="flex-grow">
+      <main className="flex-grow pb-16 lg:pb-0">
         {/* Hero Section */}
         <Hero
           onExploreStoryboards={() => {
@@ -73,7 +74,7 @@ export default function App() {
         {/* Section 1: Camera & Drone Setup & Shutter Calculator */}
         <CameraCalculator />
 
-        {/* Section 2: Storyboard & Framing Gallery (12 Boards) */}
+        {/* Section 2: Storyboard, Video Frame Lessons & Framing Gallery */}
         <StoryboardGallery onSelectStoryboard={setSelectedStoryboard} />
 
         {/* Section 3: 5 Alpine Mini Short-Films */}
@@ -85,6 +86,9 @@ export default function App() {
 
       {/* Footer */}
       <Footer />
+
+      {/* iPhone Thumb-Friendly Bottom Dock */}
+      <MobileBottomDock activeSection={activeSection} onNavigate={setActiveSection} />
 
       {/* Interactive Lightbox Modal */}
       {selectedStoryboard && (

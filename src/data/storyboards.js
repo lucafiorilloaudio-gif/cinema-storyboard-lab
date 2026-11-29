@@ -1,4 +1,6 @@
-export const STORYBOARD_ITEMS = [
+import { CINEMA_LESSONS } from "./cinemaLessons";
+
+export const LOOKBOOK_ITEMS = [
   // --- GRUPPO 1: LE NUOVE REFERENCE DI SUSPENSE E TENSIONE PSICOLOGICA ---
   {
     id: 'REF-01',
@@ -279,3 +281,12 @@ export const STORYBOARD_ITEMS = [
     location: 'Laoum Studio Rack'
   }
 ];
+
+
+// Combine Lookbook reference items and all 50 YouTube frame lessons
+export const STORYBOARD_ITEMS = [
+  ...LOOKBOOK_ITEMS,
+  ...CINEMA_LESSONS
+];
+
+export { CINEMA_LESSONS };

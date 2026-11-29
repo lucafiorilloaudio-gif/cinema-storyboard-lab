@@ -5,7 +5,7 @@ export default function Navbar({ activeSection, setActiveSection }) {
   const navItems = [
     { id: 'setup', label: 'Camera & Drone', icon: Camera },
     { id: 'calculator', label: 'Calcolatore Cinema', icon: Sliders },
-    { id: 'storyboard', label: 'Storyboard Lab', icon: Film },
+    { id: 'storyboard', label: 'Inquadrature & Regole', icon: Film },
     { id: 'films', label: '5 Cortometraggi', icon: Clapperboard },
     { id: 'sound', label: 'Laoum Sound Studio', icon: Music },
   ];

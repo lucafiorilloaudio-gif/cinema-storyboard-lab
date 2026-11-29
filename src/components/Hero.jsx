@@ -39,7 +39,7 @@ export default function Hero({ onExploreStoryboards, onOpenCalculator }) {
                 className="px-5 py-3 rounded-lg bg-cinema-amber hover:bg-cinema-amberGlow text-carbon-950 font-mono font-semibold text-xs tracking-wider uppercase transition flex items-center gap-2 shadow-lg glow-amber"
               >
                 <Eye className="w-4 h-4" />
-                <span>Esplora Storyboard (12 Tavole)</span>
+                <span>Esplora Inquadrature & Lezioni (62 Tavole)</span>
               </button>
 
               <button
