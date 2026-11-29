@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Video scratch files and candidates
+scripts/tmp_vids/
+scripts/cinematic_candidates/
+scripts/broll_picks/
+
