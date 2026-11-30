@@ -1,14 +1,23 @@
 import React from 'react';
-import { Camera, Video, Compass, Sun, Clapperboard, Sliders, Film } from 'lucide-react';
+import { Camera, Video, Compass, Sun, Clapperboard, Sliders, Film, Sparkles } from 'lucide-react';
 
 export default function MobileBottomDock({ activeSection, onNavigate }) {
   const dockItems = [
     {
-      id: 'storyboard',
-      label: 'Inquadrature',
-      icon: Film,
+      id: 'setup',
+      label: 'Rig Setup',
+      icon: Camera,
       action: () => {
-        const el = document.getElementById('storyboard');
+        const el = document.getElementById('setup');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    },
+    {
+      id: 'lut-workflow',
+      label: 'LUT & Color',
+      icon: Sparkles,
+      action: () => {
+        const el = document.getElementById('lut-workflow');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }
     },
@@ -22,11 +31,11 @@ export default function MobileBottomDock({ activeSection, onNavigate }) {
       }
     },
     {
-      id: 'setup',
-      label: 'Rig Setup',
-      icon: Camera,
+      id: 'storyboard',
+      label: 'Inquadrature',
+      icon: Film,
       action: () => {
-        const el = document.getElementById('setup');
+        const el = document.getElementById('storyboard');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }
     },

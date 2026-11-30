@@ -1,9 +1,10 @@
 import React from 'react';
-import { Film, Camera, Clapperboard, Music, Sliders, ExternalLink } from 'lucide-react';
+import { Film, Camera, Clapperboard, Music, Sliders, Sparkles, ExternalLink } from 'lucide-react';
 
 export default function Navbar({ activeSection, setActiveSection }) {
   const navItems = [
     { id: 'setup', label: 'Camera & Drone', icon: Camera },
+    { id: 'lut-workflow', label: 'LUT & DaVinci', icon: Sparkles },
     { id: 'calculator', label: 'Calcolatore Cinema', icon: Sliders },
     { id: 'storyboard', label: 'Inquadrature & Regole', icon: Film },
     { id: 'films', label: '5 Cortometraggi', icon: Clapperboard },

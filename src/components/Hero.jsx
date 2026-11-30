@@ -43,11 +43,22 @@ export default function Hero({ onExploreStoryboards, onOpenCalculator }) {
               </button>
 
               <button
+                onClick={() => {
+                  const el = document.getElementById('lut-workflow');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="px-5 py-3 rounded-lg bg-carbon-850 hover:bg-carbon-800 text-cinema-amber font-mono text-xs tracking-wider uppercase border border-cinema-amber/40 hover:border-cinema-amber transition flex items-center gap-2 shadow-sm"
+              >
+                <Sparkles className="w-4 h-4 text-cinema-amber" />
+                <span>Scarica LUT 3D (.cube)</span>
+              </button>
+
+              <button
                 onClick={onOpenCalculator}
                 className="px-5 py-3 rounded-lg bg-carbon-850 hover:bg-carbon-800 text-neutral-200 font-mono text-xs tracking-wider uppercase border border-carbon-700 hover:border-cinema-cyan/50 transition flex items-center gap-2"
               >
                 <Compass className="w-4 h-4 text-cinema-cyan" />
-                <span>Calcolatore Shutter & Slow-Mo</span>
+                <span>Calcolatore Shutter</span>
               </button>
             </div>
           </div>
