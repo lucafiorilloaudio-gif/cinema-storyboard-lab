@@ -1,14 +1,15 @@
 import React from 'react';
-import { Film, Camera, Clapperboard, Music, Sliders, Sparkles, ExternalLink } from 'lucide-react';
+import { Film, Camera, Clapperboard, Music, Sliders, Sparkles, Cpu, ExternalLink } from 'lucide-react';
 
 export default function Navbar({ activeSection, setActiveSection }) {
   const navItems = [
     { id: 'setup', label: 'Camera & Drone', icon: Camera },
-    { id: 'lut-workflow', label: 'LUT & DaVinci', icon: Sparkles },
-    { id: 'calculator', label: 'Calcolatore Cinema', icon: Sliders },
-    { id: 'storyboard', label: 'Inquadrature & Regole', icon: Film },
-    { id: 'films', label: '5 Cortometraggi', icon: Clapperboard },
-    { id: 'sound', label: 'Laoum Sound Studio', icon: Music },
+    { id: 'plf-grading', label: 'PLF Grading OFX', icon: Cpu },
+    { id: 'lut-workflow', label: 'LUTs & DaVinci', icon: Sparkles },
+    { id: 'calculator', label: 'Calcolatore', icon: Sliders },
+    { id: 'storyboard', label: 'Inquadrature', icon: Film },
+    { id: 'films', label: '5 Corti', icon: Clapperboard },
+    { id: 'sound', label: 'Sound Studio', icon: Music },
   ];
 
   return (

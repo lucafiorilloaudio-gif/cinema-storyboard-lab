@@ -1,5 +1,5 @@
 import React from 'react';
-import { Camera, Video, Compass, Sun, Clapperboard, Sliders, Film, Sparkles } from 'lucide-react';
+import { Camera, Video, Compass, Sun, Clapperboard, Sliders, Film, Sparkles, Cpu } from 'lucide-react';
 
 export default function MobileBottomDock({ activeSection, onNavigate }) {
   const dockItems = [
@@ -13,11 +13,11 @@ export default function MobileBottomDock({ activeSection, onNavigate }) {
       }
     },
     {
-      id: 'lut-workflow',
-      label: 'LUT & Color',
-      icon: Sparkles,
+      id: 'plf-grading',
+      label: 'PLF OFX',
+      icon: Cpu,
       action: () => {
-        const el = document.getElementById('lut-workflow');
+        const el = document.getElementById('plf-grading');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }
     },

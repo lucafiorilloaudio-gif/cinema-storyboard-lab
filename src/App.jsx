@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CameraCalculator from './components/CameraCalculator';
+import PlfGradingManualSection from './components/PlfGradingManualSection';
 import LutWorkflowSection from './components/LutWorkflowSection';
 import StoryboardGallery from './components/StoryboardGallery';
 import LightboxModal from './components/LightboxModal';
@@ -77,6 +78,9 @@ export default function App() {
 
         {/* Section 1.5: 3D LUTs, Sony a6700 On-Set & DaVinci Resolve 5 Nodes */}
         <LutWorkflowSection />
+
+        {/* Section 1.8: PLF Grading OpenFX Suite, GPU Color Science & DaVinci Manual */}
+        <PlfGradingManualSection />
 
         {/* Section 2: Storyboard, Video Frame Lessons & Framing Gallery */}
         <StoryboardGallery onSelectStoryboard={setSelectedStoryboard} />
