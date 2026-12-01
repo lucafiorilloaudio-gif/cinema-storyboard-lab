@@ -86,10 +86,10 @@ export default function PlfGradingManualSection() {
               <span>OPENFX CINEMA SUITE PER DAVINCI RESOLVE</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-mono font-bold text-neutral-100 tracking-tight">
-              PLF Grading — OpenFX Plugin & Manuale
+              PLF Film Lab — PLF Grading &amp; PLF Color (OpenFX)
             </h2>
             <p className="text-sm text-neutral-400 font-mono mt-2 max-w-3xl leading-relaxed">
-              Plugin professionale OpenFX a 64-bit sviluppato specificamente per il tuo rig (<strong className="text-neutral-200">Sony a6700</strong> con ottica 18-135mm e drone <strong className="text-neutral-200">DJI Mini 5 Pro</strong>). Unisce color science cinematografica, CST accurato, look chimici analogici, alazione ottica multi-pass, grana procedurale 35mm e motore LUT 3D in un unico nodo ad alte prestazioni.
+              Due plugin nativi OpenFX CUDA a 64-bit creati su misura per il tuo rig (<strong className="text-neutral-200">Sony a6700</strong> + <strong className="text-neutral-200">DJI Mini 5 Pro</strong>): <strong className="text-cinema-amber">PLF Grading v1.1</strong> (CST completo DaVinci + 16 Film Looks + Halation + Grana 35mm + Libreria LUT) e il nuovo <strong className="text-cinema-cyan">PLF Color v1.0</strong> (workflow pro in 6 step: Color Management Rec.709-A, RGB Parade Color Bars, Waveform Safe Contrast, Color Boost/Chroma Warp, Complementary Teal &amp; Orange con Pure Black Cleanup e Power Window circolare morbida).
             </p>
           </div>
 
@@ -187,12 +187,55 @@ export default function PlfGradingManualSection() {
 
               <div className="flex items-center gap-3 font-mono text-xs">
                 <div className="px-3 py-2 rounded-lg bg-carbon-950 border border-carbon-800 text-center">
-                  <div className="text-[10px] text-neutral-500 uppercase">Single-Pass</div>
+                  <div className="text-[10px] text-neutral-500 uppercase">PLF Grading</div>
                   <div className="text-cinema-amber font-bold text-sm">299 FPS</div>
                 </div>
                 <div className="px-3 py-2 rounded-lg bg-carbon-950 border border-carbon-800 text-center">
-                  <div className="text-[10px] text-neutral-500 uppercase">Con Alazione</div>
-                  <div className="text-cinema-cyan font-bold text-sm">161 FPS</div>
+                  <div className="text-[10px] text-neutral-500 uppercase">PLF Color</div>
+                  <div className="text-cinema-cyan font-bold text-sm">258 FPS</div>
+                </div>
+              </div>
+            </div>
+
+            {/* PLF Color 6-Stage Pro Pipeline Showcase */}
+            <div className="p-6 rounded-xl bg-carbon-900/70 border border-cinema-cyan/30 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cinema-cyan/15 text-cinema-cyan border border-cinema-cyan/30 uppercase font-bold">
+                    NUOVO PLUGIN OPENFX • PLF COLOR v1.0
+                  </span>
+                  <h3 className="text-lg font-mono font-bold text-neutral-100 mt-2">
+                    PLF Color — Pipeline Pro a 6 Step (Sony a6700 &amp; DJI Mini 5 Pro)
+                  </h3>
+                </div>
+                <span className="text-xs font-mono text-neutral-400">
+                  Effects &gt; OpenFX &gt; PLF Film Lab &gt; <strong className="text-cinema-cyan">PLF Color</strong>
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono text-xs">
+                <div className="p-3 rounded-lg bg-carbon-950 border border-carbon-800">
+                  <div className="text-cinema-cyan font-bold mb-1">1. Color Management</div>
+                  <div className="text-neutral-400 text-[11px]">Sony S-Log3 / DJI D-Log M → Working Space → Output Rec.709-A (Web/Social/Mac) o Gamma 2.4.</div>
+                </div>
+                <div className="p-3 rounded-lg bg-carbon-950 border border-carbon-800">
+                  <div className="text-cinema-cyan font-bold mb-1">2. Balance (RGB Parade)</div>
+                  <div className="text-neutral-400 text-[11px]">Temp/Tint + 9 Color Bars RGB di precisione (Shadows, Midtones, Highlights) per allineare l'RGB Parade.</div>
+                </div>
+                <div className="p-3 rounded-lg bg-carbon-950 border border-carbon-800">
+                  <div className="text-cinema-cyan font-bold mb-1">3. Contrast (Waveform Safe)</div>
+                  <div className="text-neutral-400 text-[11px]">Lift, Gamma (pelle ~70%), Gain soft-cinema, S-Curve e Soft-Clip automatico 0–1023.</div>
+                </div>
+                <div className="p-3 rounded-lg bg-carbon-950 border border-carbon-800">
+                  <div className="text-cinema-cyan font-bold mb-1">4. Color Boost &amp; Chroma Warp</div>
+                  <div className="text-neutral-400 text-[11px]">Smart Vibrance + Hue/Sat mirato su Foliage, Cielo/Laghi e Ori + Vectorscope Safe Limiter.</div>
+                </div>
+                <div className="p-3 rounded-lg bg-carbon-950 border border-carbon-800">
+                  <div className="text-cinema-cyan font-bold mb-1">5. Look + Log Pure Blacks</div>
+                  <div className="text-neutral-400 text-[11px]">Teal &amp; Orange complementare con pulizia selettiva dei neri puri (Log Shadows) e Skin Line Protection.</div>
+                </div>
+                <div className="p-3 rounded-lg bg-carbon-950 border border-carbon-800">
+                  <div className="text-cinema-cyan font-bold mb-1">6. Soft Power Window</div>
+                  <div className="text-neutral-400 text-[11px]">Vignetta morbida esterna (Outside Gamma) + Contrast Pop sul soggetto centrale + overlay maschera.</div>
                 </div>
               </div>
             </div>
@@ -410,6 +453,76 @@ export default function PlfGradingManualSection() {
                 >
                   <FileCode className="w-4 h-4" />
                   SCARICA SORGENTI DEV KIT (.ZIP)
+                </a>
+              </div>
+
+              {/* Card 3: NEW PLF Color Binary */}
+              <div className="p-6 rounded-xl bg-carbon-900/60 border border-cinema-cyan/40 flex flex-col justify-between hover:border-cinema-cyan transition relative overflow-hidden group shadow-xl">
+                <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-cinema-cyan/15 via-transparent to-transparent pointer-events-none rounded-tr-xl" />
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cinema-cyan/15 text-cinema-cyan border border-cinema-cyan/30">
+                      NUOVO • 6-STAGE PRO PIPELINE (258 FPS 4K)
+                    </span>
+                    <span className="text-xs font-mono text-neutral-400">WIN64 OFX</span>
+                  </div>
+
+                  <h3 className="text-lg font-mono font-bold text-neutral-100 group-hover:text-cinema-cyan transition mb-2">
+                    PLF Color v1.0 — Plugin OFX Bundle (.zip)
+                  </h3>
+                  <p className="text-xs text-neutral-300 font-mono leading-relaxed mb-4">
+                    Il nuovo plugin ispirato al workflow pro in 6 step: <code className="text-neutral-100">Color Management Rec.709-A</code> → <code className="text-neutral-100">RGB Parade Color Bars</code> → <code className="text-neutral-100">Waveform Contrast</code> → <code className="text-neutral-100">Color Boost &amp; Chroma Warp</code> → <code className="text-neutral-100">Teal &amp; Orange + Log Pure Blacks + Skin Lock</code> → <code className="text-neutral-100">Soft Power Window</code>.
+                  </p>
+
+                  <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-800 font-mono text-xs space-y-1 text-neutral-400 mb-6">
+                    <div>• PLF_Color.ofx.bundle (OpenFX 1.4 CUDA GPU 64-bit)</div>
+                    <div>• install_plf_color.bat (Auto-Installer con UAC)</div>
+                    <div>• Manuale_PLF_Color_DaVinci.md</div>
+                  </div>
+                </div>
+
+                <a
+                  href={`${import.meta.env.BASE_URL}plf-grading/PLF_Color_Plugin_Win64.zip`}
+                  download="PLF_Color_Plugin_Win64.zip"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-cinema-cyan to-sky-600 hover:from-cyan-400 hover:to-sky-500 text-carbon-950 font-mono font-bold text-xs tracking-wider uppercase transition shadow-lg shadow-cinema-cyan/15 active:scale-95"
+                >
+                  <Download className="w-4 h-4" />
+                  SCARICA PLF COLOR OFX (.ZIP)
+                </a>
+              </div>
+
+              {/* Card 4: NEW PLF Color Source Kit */}
+              <div className="p-6 rounded-xl bg-carbon-900/60 border border-carbon-800 flex flex-col justify-between hover:border-carbon-700 transition relative overflow-hidden group shadow-xl">
+                <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-emerald-500/10 via-transparent to-transparent pointer-events-none rounded-tr-xl" />
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      PLF COLOR C++ / CUDA DEV KIT
+                    </span>
+                    <span className="text-xs font-mono text-neutral-400">SOURCE</span>
+                  </div>
+
+                  <h3 className="text-lg font-mono font-bold text-neutral-100 group-hover:text-emerald-400 transition mb-2">
+                    PLF Color v1.0 — Source Code &amp; GPU Tests (.zip)
+                  </h3>
+                  <p className="text-xs text-neutral-300 font-mono leading-relaxed mb-4">
+                    Sorgenti completi C++17 / CUDA JIT di PLF Color con suite di test GPU (verifica 18% grey Sony S-Log3 / DJI D-Log M, Pure Black Cleanup e benchmark 4K UHD).
+                  </p>
+
+                  <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-800 font-mono text-xs space-y-1 text-neutral-400 mb-6">
+                    <div>• src/ (PLFColorParams, Science, CudaSource, Engine, Plugin)</div>
+                    <div>• tests/test_plf_color_gpu.cpp</div>
+                    <div>• CMakeLists.txt &amp; install_plf_color.bat</div>
+                  </div>
+                </div>
+
+                <a
+                  href={`${import.meta.env.BASE_URL}plf-grading/PLF_Color_Complete_Source_Kit.zip`}
+                  download="PLF_Color_Complete_Source_Kit.zip"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-carbon-800 hover:bg-carbon-750 text-emerald-400 font-mono font-bold text-xs tracking-wider uppercase border border-emerald-500/40 hover:border-emerald-400 transition active:scale-95"
+                >
+                  <FileCode className="w-4 h-4" />
+                  SCARICA SORGENTI PLF COLOR (.ZIP)
                 </a>
               </div>
             </div>

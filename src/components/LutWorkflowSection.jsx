@@ -43,6 +43,134 @@ export default function LutWorkflowSection() {
         sdPath: 'PRIVATE/SONY/PRO/LUT/Nolan_Cinematic_SLog3_to_Rec709.cube',
         bestFor: 'Crinali e vette alpine, architettura, scene ad alto contrasto, notturne e scene di forte tensione ritmica.'
       }
+    },
+    {
+      id: 'dark_netflix',
+      filename: 'PLF_Dark_Netflix_SLog3_to_Rec709.cube',
+      title: 'Dark — Serie Netflix (Winden Forest)',
+      badge: 'RAINY NOIR & PINE',
+      accentColor: 'from-emerald-500/20 to-slate-600/20 border-emerald-500/40 text-emerald-400',
+      tagColor: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+      description: 'Ispirata alla fotografia di Nikolaus Summerer in Dark (Netflix). Ombre profonde color ossidiana-ardesia, foreste di pini virate al verde muschio cupo e desaturato, cieli piovosi grigio-ciano e conservazione selettiva dei gialli/ocra (stile impermeabile giallo di Jonas) con incarnati freddi ma naturali.',
+      specs: {
+        input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
+        output: 'ITU-R BT.709 Rec.709',
+        dimensions: '33x33x33 3D Cube (35.937 coordinate)',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Dark_Netflix_SLog3_to_Rec709.cube',
+        bestFor: 'Boschi di conifere con pioggia o nebbia (Val di Scalve, Passo del Vivione, Val Taleggio), atmosfere misteriose.'
+      }
+    },
+    {
+      id: 'inception_tenet',
+      filename: 'PLF_Inception_Tenet_SLog3_to_Rec709.cube',
+      title: 'Inception / Tenet (IMAX Steel)',
+      badge: 'ARCHITECTURAL THRILLER',
+      accentColor: 'from-sky-500/20 to-indigo-600/20 border-sky-500/40 text-sky-400',
+      tagColor: 'bg-sky-500/10 text-sky-300 border-sky-500/30',
+      description: 'Estetica 65mm/70mm IMAX alla Wally Pfister / Hoyte van Hoytema: contrasto scolpito con neri pulitissimi, ombre acciaio-cobalto fredde e tese, verdi architettonici fortemente attenuati e accenti ottone/ambra controllati sulle alte luci.',
+      specs: {
+        input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
+        output: 'ITU-R BT.709 Rec.709',
+        dimensions: '33x33x33 3D Cube (35.937 coordinate)',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Inception_Tenet_SLog3_to_Rec709.cube',
+        bestFor: 'Architettura urbana/alpina, dighe, tornanti di montagna, scene di azione con DJI Mini 5 Pro o slow-motion 60p/120p.'
+      }
+    },
+    {
+      id: 'revenant',
+      filename: 'PLF_Revenant_SLog3_to_Rec709.cube',
+      title: 'The Revenant (Winter Twilight)',
+      badge: 'ARCTIC WILDERNESS',
+      accentColor: 'from-slate-400/20 to-cyan-600/20 border-slate-400/40 text-slate-300',
+      tagColor: 'bg-slate-400/10 text-slate-200 border-slate-400/30',
+      description: 'Luce naturale cruda alla Emmanuel Lubezki: ombre blu ghiaccio/ardesia, alte luci bianco-argento senza finte dominanti calde, marroni di corteccia e roccia autentici, pini invernali cupi e incarnati realistici da freddo alpino.',
+      specs: {
+        input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
+        output: 'ITU-R BT.709 Rec.709',
+        dimensions: '33x33x33 3D Cube (35.937 coordinate)',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Revenant_SLog3_to_Rec709.cube',
+        bestFor: 'Neve, passi alpini in inverno (Presolana, Crocedomini, San Marco), ora blu e cielo coperto.'
+      }
+    },
+    {
+      id: 'hill_house',
+      filename: 'PLF_Hill_House_SLog3_to_Rec709.cube',
+      title: 'The Haunting of Hill House (Gothic)',
+      badge: 'VELVET NOCTURNE',
+      accentColor: 'from-indigo-500/20 to-purple-700/20 border-indigo-500/40 text-indigo-300',
+      tagColor: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30',
+      description: 'Fotografia gotica alla Michael Fimognari: neri vellutati leggermente sollevati con sottotono indaco notturno, luci pratiche color mogano/candela calda sulle alte luci, verdi soppressi e volti luminosi che emergono dal buio.',
+      specs: {
+        input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
+        output: 'ITU-R BT.709 Rec.709',
+        dimensions: '33x33x33 3D Cube (35.937 coordinate)',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Hill_House_SLog3_to_Rec709.cube',
+        bestFor: 'Interni con lampade pratiche, borghi storici di sera (Clusone, Rovetta), studio synth Laoum in low-key (ISO 2500).'
+      }
+    },
+    {
+      id: 'arrival',
+      filename: 'PLF_Arrival_SLog3_to_Rec709.cube',
+      title: 'Arrival (Villeneuve / Bradford Young)',
+      badge: 'MISTY CONTEMPLATIVE',
+      accentColor: 'from-teal-500/20 to-neutral-600/20 border-teal-500/40 text-teal-300',
+      tagColor: 'bg-teal-500/10 text-teal-300 border-teal-500/30',
+      description: 'Estetica sospesa e nebbiosa: neri carbone morbidi e sollevati (milky film lift), contrasto contenuto, alte luci opalescenti da cielo nuvoloso e palette desaturata grigio-teal da cui affiorano delicati toni caldi della pelle.',
+      specs: {
+        input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
+        output: 'ITU-R BT.709 Rec.709',
+        dimensions: '33x33x33 3D Cube (35.937 coordinate)',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Arrival_SLog3_to_Rec709.cube',
+        bestFor: 'Nebbia bassa in valle, campi lunghi monumentali alla Villeneuve, riprese meditative sui laghi.'
+      }
+    },
+    {
+      id: 'interstellar',
+      filename: 'PLF_Interstellar_SLog3_to_Rec709.cube',
+      title: 'Interstellar (Vision3 Dust & Cosmos)',
+      badge: '70MM KODAK VISION3',
+      accentColor: 'from-amber-400/20 to-blue-700/20 border-amber-400/40 text-amber-300',
+      tagColor: 'bg-amber-400/10 text-amber-300 border-amber-400/30',
+      description: 'Dualità cromatica 70mm di Interstellar: alte luci polverose color grano/ocra dorato in contrasto con ombre profonde blu notte/cosmo, curva ad S analogica ricca di densità sottrattiva e incarnati caldi naturali.',
+      specs: {
+        input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
+        output: 'ITU-R BT.709 Rec.709',
+        dimensions: '33x33x33 3D Cube (35.937 coordinate)',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Interstellar_SLog3_to_Rec709.cube',
+        bestFor: 'Tramonti, luce radente pomeridiana sui prati alpini, campi larghi drammatici e ritratti controluce.'
+      }
+    },
+    {
+      id: 'odissea',
+      filename: 'PLF_Odissea_Mythic_SLog3_to_Rec709.cube',
+      title: 'Odissea (Mythic Bronze & Aegean 70mm)',
+      badge: 'EPIC MEDITERRANEAN',
+      accentColor: 'from-orange-500/20 to-teal-600/20 border-orange-500/40 text-orange-300',
+      tagColor: 'bg-orange-500/10 text-orange-300 border-orange-500/30',
+      description: 'Look epico 70mm da kolossal mitologico: ombre marine profonde blu-Egeo/ciano, alte luci terracotta, bronzo antico e pietra dorata dal sole, vegetazione vira verso l\'ulivo asciutto e incarnati abbronzati scolpiti.',
+      specs: {
+        input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
+        output: 'ITU-R BT.709 Rec.709',
+        dimensions: '33x33x33 3D Cube (35.937 coordinate)',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Odissea_Mythic_SLog3_to_Rec709.cube',
+        bestFor: 'Lago di Garda, Lago d\'Idro, coste, rocce calcaree assolate, riprese epiche con drone DJI Mini 5 Pro.'
+      }
+    },
+    {
+      id: 'kodak2383_bonus',
+      filename: 'PLF_Kodak2383_FilmPrint_SLog3_to_Rec709.cube',
+      title: 'Kodak 2383 Film Print D65 (Bonus Workhorse)',
+      badge: 'BONUS • EVERYDAY FILM',
+      accentColor: 'from-rose-500/20 to-amber-500/20 border-rose-500/40 text-rose-300',
+      tagColor: 'bg-rose-500/10 text-rose-300 border-rose-500/30',
+      description: 'La nostra scelta bonus per completare il tuo arsenale: mentre le altre 9 LUT offrono firme stilistiche forti, questa è la tua pellicola di stampa universale quotidiana (Kodak 2383 D65) con colori veri, verdi naturali non digitali, alte luci cremose e pelle perfetta in ogni situazione.',
+      specs: {
+        input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
+        output: 'ITU-R BT.709 Rec.709',
+        dimensions: '33x33x33 3D Cube (35.937 coordinate)',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Kodak2383_FilmPrint_SLog3_to_Rec709.cube',
+        bestFor: 'Uso universale diurno, ritratti con Sabrina, documentari, panorami luminosi e riprese in studio dove serve resa naturale da pellicola.'
+      }
     }
   ];
 
