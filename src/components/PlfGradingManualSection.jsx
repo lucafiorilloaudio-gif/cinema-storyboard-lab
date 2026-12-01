@@ -24,9 +24,9 @@ export default function PlfGradingManualSection() {
     },
     {
       num: '02',
-      title: 'Seleziona il Profilo Camera Input',
-      badge: 'CST Matematico D65',
-      desc: 'Nell\'Inspector di PLF Grading, apri "1. Camera Input" e imposta il profilo esatto: "Sony a6700 - S-Log3 / S-Gamut3.Cine" per le riprese a terra, oppure "DJI Mini 5 Pro - D-Log M (10-bit)" per i voli aerei. Il motore converte istantaneamente il Log in scena lineare Rec.709 ad alta precisione 32-bit float.'
+      title: 'Configura il Color Space Transform (CST Completo)',
+      badge: 'Full DaVinci CST',
+      desc: 'Nell\'Inspector di PLF Grading, la sezione "1. Color Space Transform" replica tutte le voci del CST nativo di DaVinci Resolve: Input/Output Color Space (22 gamut tra cui Sony S-Gamut3.Cine, DaVinci Wide Gamut, DJI D-Gamut, Rec.709/2020), Input/Output Gamma (25 curve: S-Log3, D-Log M, DaVinci Intermediate, Gamma 2.4/2.2, HLG, PQ), pulsante Swap, Camera Quick Preset, Tone Mapping (DaVinci, Adaptation 9.00, Max Input/Output nits), Gamut Mapping (Saturation / ACES) e Advanced (Forward/Inverse OOTF, White Point Adaptation).'
     },
     {
       num: '03',
@@ -56,8 +56,8 @@ export default function PlfGradingManualSection() {
     },
     {
       icon: Camera,
-      title: 'Calibrato su Sony a6700 & DJI Mini 5 Pro',
-      desc: 'Matrici di gamut CIE D65 e OETF esatte per Sony S-Log3/S-Gamut3.Cine (Base ISO 800/2500) e DJI Mini 5 Pro 10-bit D-Log M / HLG.'
+      title: 'CST Completo (Tutte le Voci DaVinci)',
+      desc: '22 Color Space e 25 Gamma (Sony S-Log3, DJI D-Log M, DaVinci Wide Gamut/DI, ARRI, RED, ACES), Swap, Tone Mapping (DaVinci Adaptation 9.00, Max nits), Gamut Mapping e Advanced OOTF/White Point.'
     },
     {
       icon: Sparkles,
