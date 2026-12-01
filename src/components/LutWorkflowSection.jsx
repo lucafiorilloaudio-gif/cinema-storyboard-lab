@@ -45,6 +45,22 @@ export default function LutWorkflowSection() {
       }
     },
     {
+      id: 'dark_knight_rises',
+      filename: 'PLF_Dark_Knight_Rises_SLog3_to_Rec709.cube',
+      title: 'PLF Dark Knight Rises (Il Cavaliere Oscuro — Il Ritorno)',
+      badge: 'GOTHAM IMAX 65MM',
+      accentColor: 'from-blue-600/25 to-slate-700/25 border-blue-500/40 text-blue-300',
+      tagColor: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+      description: 'Ispirata alla fotografia IMAX 65mm / Kodak Vision3 500T di Wally Pfister in "Il Cavaliere Oscuro — Il Ritorno": neri ossidiana profondi e densi, ombre fredde Gotham acciaio-cobalto, cemento invernale desaturato con altissima densità sottrattiva, verdi fortemente soppressi e accenti caldi sodio/fuoco controllati sulle alte luci.',
+      specs: {
+        input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
+        output: 'ITU-R BT.709 Rec.709',
+        dimensions: '33x33x33 3D Cube (35.937 coordinate)',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Dark_Knight_Rises_SLog3_to_Rec709.cube',
+        bestFor: 'Notturne urbane, architettura monumentale, roccia/cemento invernale, riprese drammatiche in ora blu e silhouette epiche.'
+      }
+    },
+    {
       id: 'dark_netflix',
       filename: 'PLF_Dark_Netflix_SLog3_to_Rec709.cube',
       title: 'Dark — Serie Netflix (Winden Forest)',
