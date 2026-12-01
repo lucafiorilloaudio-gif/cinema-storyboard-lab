@@ -14,33 +14,33 @@ export default function LutWorkflowSection() {
   const luts = [
     {
       id: 'autumn_rust',
-      filename: 'Autumn_Rust_SLog3_to_Rec709.cube',
-      title: 'Autumn Rust (S-Log3 to Rec.709)',
+      filename: 'PLF_Autumn_Rust_SLog3_to_Rec709.cube',
+      title: 'PLF Autumn Rust (S-Log3 to Rec.709)',
       badge: 'FOLIAGE & WARMTH',
       accentColor: 'from-amber-500/20 to-orange-600/20 border-amber-500/40 text-amber-400',
       tagColor: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
-      description: 'Conversione filmica da Sony S-Log3/S-Gamut3.Cine a Rec.709. Curva ad S profonda con ombre pulite e roll-off morbido sulle alte luci. Viraggio selettivo di verdi e gialli verso toni ruggine, terra d\'ocra e arancio bruciato; desaturazione dei ciano sintetici; incarnati caldi, protetti e radiosi lungo il vettore pelle a 57°.',
+      description: 'Ricostruita sul motore filmico ACES PLF: curva ad S profonda con ombre pulite (zero black crush), roll-off morbido sulle alte luci e viraggio organico di verdi e gialli verso rame/ruggine autunnale e ocra bruciata con densità sottrattiva, desaturazione dei ciano e protezione Vectorscope sugli incarnati.',
       specs: {
         input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
-        output: 'ITU-R BT.709 Gamma 2.4',
+        output: 'ITU-R BT.709 Rec.709',
         dimensions: '33x33x33 3D Cube (35.937 coordinate)',
-        sdPath: 'PRIVATE/SONY/PRO/LUT/Autumn_Rust_SLog3_to_Rec709.cube',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Autumn_Rust_SLog3_to_Rec709.cube',
         bestFor: 'Boschi e valli alpine (Val Seriana, Val di Scalve, Presolana), golden hour, contrasti caldi autunnali.'
       }
     },
     {
       id: 'nolan_cinematic',
-      filename: 'Nolan_Cinematic_SLog3_to_Rec709.cube',
-      title: 'Nolan Cinematic (S-Log3 to Rec.709)',
+      filename: 'PLF_Nolan_Cinematic_SLog3_to_Rec709.cube',
+      title: 'PLF Nolan Cinematic 70mm (S-Log3 to Rec.709)',
       badge: 'IMAX 70MM CONTRAST',
       accentColor: 'from-cyan-500/20 to-blue-600/20 border-cyan-500/40 text-cyan-400',
       tagColor: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30',
-      description: 'Look monumentale ispirato alle pellicole Kodak Vision3 e alla regia di Christopher Nolan (Oppenheimer, Interstellar, Inception). Neri ad alta densità con sottile sfumatura fredda/acciaio nelle ombre, alte luci controllate con roll-off morbido, incarnati naturali e massima separazione volumetrica del soggetto.',
+      description: 'Ricostruita sul motore filmico ACES PLF ispirato a Kodak Vision3 70mm e alla regia di Christopher Nolan. Neri puliti ad alta densità con sfumatura acciaio-teal nelle ombre, verdi attenuati naturali, alte luci controllate con roll-off setoso e incarnati fedeli.',
       specs: {
         input: 'Sony S-Log3 / S-Gamut3.Cine (10-bit 4:2:2)',
-        output: 'ITU-R BT.709 Gamma 2.4',
+        output: 'ITU-R BT.709 Rec.709',
         dimensions: '33x33x33 3D Cube (35.937 coordinate)',
-        sdPath: 'PRIVATE/SONY/PRO/LUT/Nolan_Cinematic_SLog3_to_Rec709.cube',
+        sdPath: 'PRIVATE/SONY/PRO/LUT/PLF_Nolan_Cinematic_SLog3_to_Rec709.cube',
         bestFor: 'Crinali e vette alpine, architettura, scene ad alto contrasto, notturne e scene di forte tensione ritmica.'
       }
     },
