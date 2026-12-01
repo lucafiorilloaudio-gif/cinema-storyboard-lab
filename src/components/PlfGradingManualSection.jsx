@@ -182,16 +182,36 @@ export default function PlfGradingManualSection() {
                 </button>
               </div>
 
-              <a
-                href={`${import.meta.env.BASE_URL}plf-grading/${
-                  activeManual === 'plf_color' ? 'Manuale_PLF_Color_DaVinci.md' : 'Manuale_PLF_Grading_DaVinci.md'
-                }`}
-                download={activeManual === 'plf_color' ? 'Manuale_PLF_Color_DaVinci.md' : 'Manuale_PLF_Grading_DaVinci.md'}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-carbon-800 hover:bg-carbon-750 text-neutral-100 border border-carbon-700 font-mono text-xs transition w-fit"
-              >
-                <Download className="w-3.5 h-3.5 text-cinema-amber" />
-                Scarica Manuale (.md)
-              </a>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={`${import.meta.env.BASE_URL}plf-grading/Manuale_PLF_Color_DaVinci.pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="Manuale_PLF_Color_DaVinci.pdf"
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold transition ${
+                    activeManual === 'plf_color'
+                      ? 'bg-cinema-cyan text-carbon-950 hover:bg-cyan-400'
+                      : 'bg-carbon-800 hover:bg-carbon-750 text-cinema-cyan border border-cinema-cyan/40'
+                  }`}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  PDF PLF Color
+                </a>
+                <a
+                  href={`${import.meta.env.BASE_URL}plf-grading/Manuale_PLF_Grading_DaVinci.pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="Manuale_PLF_Grading_DaVinci.pdf"
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold transition ${
+                    activeManual === 'plf_grading'
+                      ? 'bg-cinema-amber text-carbon-950 hover:bg-amber-400'
+                      : 'bg-carbon-800 hover:bg-carbon-750 text-cinema-amber border border-cinema-amber/40'
+                  }`}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  PDF PLF Grading
+                </a>
+              </div>
             </div>
 
             {/* MANUAL 1: PLF COLOR v1.0 */}
