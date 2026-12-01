@@ -6,7 +6,8 @@ import {
 } from 'lucide-react';
 
 export default function PlfGradingManualSection() {
-  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'workflow' | 'install' | 'downloads'
+  const [activeTab, setActiveTab] = useState('manuals'); // 'overview' | 'manuals' | 'workflow' | 'install' | 'downloads'
+  const [activeManual, setActiveManual] = useState('plf_color'); // 'plf_color' | 'plf_grading'
   const [copiedId, setCopiedId] = useState(null);
 
   const copyToClipboard = (text, id) => {
@@ -94,7 +95,18 @@ export default function PlfGradingManualSection() {
           </div>
 
           {/* Tab Selector */}
-          <div className="flex bg-carbon-900 border border-carbon-800 p-1 rounded-lg mt-6 lg:mt-0 font-mono text-xs">
+          <div className="flex flex-wrap bg-carbon-900 border border-carbon-800 p-1 rounded-lg mt-6 lg:mt-0 font-mono text-xs gap-1">
+            <button
+              onClick={() => setActiveTab('manuals')}
+              className={`px-3 py-1.5 rounded-md transition flex items-center gap-1.5 ${
+                activeTab === 'manuals'
+                  ? 'bg-cinema-amber text-carbon-950 font-bold'
+                  : 'text-neutral-400 hover:text-neutral-200'
+              }`}
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              Manuali Utente
+            </button>
             <button
               onClick={() => setActiveTab('overview')}
               className={`px-3 py-1.5 rounded-md transition flex items-center gap-1.5 ${
@@ -115,7 +127,7 @@ export default function PlfGradingManualSection() {
               }`}
             >
               <Sliders className="w-3.5 h-3.5" />
-              Guida al Grading
+              Workflow Rapido
             </button>
             <button
               onClick={() => setActiveTab('install')}
@@ -126,7 +138,7 @@ export default function PlfGradingManualSection() {
               }`}
             >
               <Terminal className="w-3.5 h-3.5" />
-              Installazione DaVinci
+              Installazione
             </button>
             <button
               onClick={() => setActiveTab('downloads')}
@@ -141,6 +153,277 @@ export default function PlfGradingManualSection() {
             </button>
           </div>
         </div>
+
+        {/* TAB 0: INTERACTIVE USER MANUALS (PLF COLOR + PLF GRADING) */}
+        {activeTab === 'manuals' && (
+          <div className="space-y-6">
+            {/* Plugin Manual Switcher */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-carbon-900/70 border border-carbon-800">
+              <div className="flex bg-carbon-950 border border-carbon-800 p-1 rounded-lg font-mono text-xs w-fit">
+                <button
+                  onClick={() => setActiveManual('plf_color')}
+                  className={`px-4 py-2 rounded-md transition font-bold ${
+                    activeManual === 'plf_color'
+                      ? 'bg-cinema-cyan text-carbon-950'
+                      : 'text-neutral-400 hover:text-neutral-100'
+                  }`}
+                >
+                  Manuale PLF Color v1.0
+                </button>
+                <button
+                  onClick={() => setActiveManual('plf_grading')}
+                  className={`px-4 py-2 rounded-md transition font-bold ${
+                    activeManual === 'plf_grading'
+                      ? 'bg-cinema-amber text-carbon-950'
+                      : 'text-neutral-400 hover:text-neutral-100'
+                  }`}
+                >
+                  Manuale PLF Grading v1.1
+                </button>
+              </div>
+
+              <a
+                href={`${import.meta.env.BASE_URL}plf-grading/${
+                  activeManual === 'plf_color' ? 'Manuale_PLF_Color_DaVinci.md' : 'Manuale_PLF_Grading_DaVinci.md'
+                }`}
+                download={activeManual === 'plf_color' ? 'Manuale_PLF_Color_DaVinci.md' : 'Manuale_PLF_Grading_DaVinci.md'}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-carbon-800 hover:bg-carbon-750 text-neutral-100 border border-carbon-700 font-mono text-xs transition w-fit"
+              >
+                <Download className="w-3.5 h-3.5 text-cinema-amber" />
+                Scarica Manuale (.md)
+              </a>
+            </div>
+
+            {/* MANUAL 1: PLF COLOR v1.0 */}
+            {activeManual === 'plf_color' && (
+              <div className="space-y-6 font-mono">
+                {/* Intro & Difference Box */}
+                <div className="p-6 rounded-xl bg-carbon-900/60 border border-cinema-cyan/30 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-cinema-cyan/15 text-cinema-cyan border border-cinema-cyan/30 font-bold">
+                      PLF COLOR v1.0 • 258 FPS 4K UHD
+                    </span>
+                    <span className="text-neutral-400">
+                      Effects &gt; OpenFX &gt; Filters &gt; PLF Film Lab &gt; <strong className="text-neutral-100">PLF Color</strong>
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-neutral-100">
+                    Cos'è PLF Color e quando usarlo (rispetto a PLF Grading)
+                  </h3>
+                  <p className="text-xs text-neutral-300 leading-relaxed">
+                    <strong className="text-cinema-cyan">PLF Color</strong> è pensato per fare una <strong>color correction &amp; grading pulita, moderna e velocissima in 6 passaggi</strong> (ispirata al workflow pro con Scopes): converte il Log di Sony a6700 / DJI Mini 5 Pro in Rec.709-A pronto per YouTube/Instagram/iPhone, bilancia i canali RGB, controlla contrasto e pelle senza bruciare nulla, crea un look complementare Teal &amp; Orange con <strong>neri puri puliti</strong> e chiude con una <strong>Power Window morbida</strong> sul soggetto. Usa invece <strong className="text-cinema-amber">PLF Grading</strong> quando vuoi il CST manuale completo, pellicole chimiche (Kodak/Fuji), LUT 3D, alazione ottica e grana 35mm.
+                  </p>
+                </div>
+
+                {/* 5 Built-in Presets Table */}
+                <div className="p-6 rounded-xl bg-carbon-900/60 border border-carbon-800 space-y-4">
+                  <div>
+                    <div className="text-[10px] text-cinema-cyan uppercase tracking-wider font-bold">PRESET INTEGRATI IN SEZIONE 5. LOOK</div>
+                    <h4 className="text-base font-bold text-neutral-100 mt-0.5">I 5 Preset di PLF Color (1-Click)</h4>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                    {[
+                      {
+                        name: 'Teal & Orange Pro (Default)',
+                        tag: 'VERSATILE • VIDEO DEFAULT',
+                        desc: 'Ombre ciano/teal (195°), mezzi toni caldi complementari (+22%), pulizia neri puri all\'80% e protezione pelle al 75%. Perfetto su quasi ogni clip.'
+                      },
+                      {
+                        name: 'Clean Natural Cinema',
+                        tag: 'ZERO DOMINANTI',
+                        desc: 'Azzera la tinta nelle ombre (Look 0%) lasciando solo conversione Log pulita, densità neri leggera e pelle naturale. Ideale per documentario/commercial.'
+                      },
+                      {
+                        name: 'Cold Moody Shadows / Warm Skin',
+                        tag: 'ATMOSFERICO • LOW-KEY',
+                        desc: 'Ombre fredde ardesia/blu (210°, 40%), pulizia neri all\'85% e scudo pelle al 90% per staccare nettamente il volto dallo sfondo freddo.'
+                      },
+                      {
+                        name: 'Alpine Golden Hour',
+                        tag: 'TRAMONTO • MONTAGNA',
+                        desc: 'Ombre blu-petrolio leggere (202°) e forte calore dorato nei mezzi toni (+34%) e sulla pelle (+16). Ideale su valli, laghi e luce radente.'
+                      },
+                      {
+                        name: 'Custom Manual',
+                        tag: 'CONTROLLO TOTALE',
+                        desc: 'Scegli liberamente angolo colore delle ombre (0–360°), compensazione complementare, densità neri e Chroma Warp manuale.'
+                      }
+                    ].map((pr, idx) => (
+                      <div key={idx} className="p-4 rounded-lg bg-carbon-950 border border-carbon-800 space-y-1.5">
+                        <div className="text-[10px] text-cinema-amber font-bold">{pr.tag}</div>
+                        <div className="text-sm font-bold text-neutral-100">{pr.name}</div>
+                        <p className="text-[11px] text-neutral-400 leading-relaxed">{pr.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 7 Inspector Groups Walkthrough */}
+                <div className="p-6 rounded-xl bg-carbon-900/60 border border-carbon-800 space-y-4">
+                  <div>
+                    <div className="text-[10px] text-cinema-cyan uppercase tracking-wider font-bold">GUIDA A TUTTI I CONTROLLI DELL'INSPECTOR</div>
+                    <h4 className="text-base font-bold text-neutral-100 mt-0.5">Come Usarlo Passo-Passo (con gli Scopes di DaVinci)</h4>
+                  </div>
+                  <div className="space-y-3 text-xs">
+                    {[
+                      {
+                        n: '1',
+                        title: '1. Color Management',
+                        scope: 'Nessuno (Setup iniziale)',
+                        body: 'Seleziona in "Camera Input" la tua camera: "Sony a6700 - S-Log3 / S-Gamut3.Cine" oppure "DJI Mini 5 Pro - D-Log M (10-bit)". Lascia "Output Color Space" su "Rec.709-A (Web / Social / Mac)" per avere colori identici su YouTube, Instagram e iPhone (oppure Gamma 2.4 per cinema/TV).'
+                      },
+                      {
+                        n: '2',
+                        title: '2. Balance (RGB Parade)',
+                        scope: 'Apri RGB Parade',
+                        body: 'Se la clip ha una dominante fredda/calda o verde/magenta, regola prima Temperature e Tint. Per precisione chirurgica apri "Precision RGB Color Bars" e allinea separatamente Shadows R/G/B (base del Parade), Midtones R/G/B (centro) e Highlights R/G/B (cima) fino a portare i 3 canali alla stessa altezza.'
+                      },
+                      {
+                        n: '3',
+                        title: '3. Contrast & Tone (Waveform)',
+                        scope: 'Apri Waveform (0–1023)',
+                        body: 'Usa Offset (EV) per l\'esposizione globale, Lift per decidere la profondità dei neri senza schiacciare lo 0, Gain leggermente negativo (-6 default) per alte luci morbide da cinema e Gamma per tenere gli incarnati attorno al 70% del Waveform. Lascia attivo "Waveform Soft-Clip Protection" per impedire tagli su neri e bianchi.'
+                      },
+                      {
+                        n: '4',
+                        title: '4. Color Boost & Chroma Warp',
+                        scope: 'Apri Vectorscope',
+                        body: 'Alza "Color Boost (Smart Vibrance)" al posto di Saturation: ravviva i colori spenti proteggendo quelli già carichi e la pelle. Usa i 6 slider "Chroma Warp" per regolare in modo mirato Foliage (verdi bosco), Sky/Blue (cielo/lago) e Warm/Gold (luci tramonto). "Vectorscope Safe Limiter" mantiene i colori dentro i bersagli del Vectorscope.'
+                      },
+                      {
+                        n: '5',
+                        title: '5. Look (Teal & Orange + Pure Blacks)',
+                        scope: 'Vectorscope + Skin Tone Indicator',
+                        body: 'Scegli un Look Preset e dosa "Look Strength (%)". Se regoli a mano: "Shadow Push" mette il ciano nelle ombre, "Midtone Counter-Warmth" bilancia i mezzi toni verso l\'arancio, "Log Pure Black Cleanup (%)" tiene i neri profondissimi 100% puri e puliti (senza sporcarli di blu!) e "Skin Line Protection (%)" isola i volti dalla tinta fredda.'
+                      },
+                      {
+                        n: '6',
+                        title: '6. Power Window (Vignette + Focus)',
+                        scope: 'Viewer principale',
+                        body: 'Spunta temporaneamente "Show Window Overlay Mask" per vedere il cerchio morbido sul video: sposta Center X/Y sul soggetto, regola Radius e lascia "Feather Softness" alto (70–90%) perché resti invisibile. Disattiva l\'overlay: "Outside Gamma" (-18) scurisce dolcemente i bordi mentre "Inside Contrast Pop" (+14) fa risaltare il soggetto al centro.'
+                      },
+                      {
+                        n: '7',
+                        title: '7. Master Output',
+                        scope: 'Confronto finale A/B',
+                        body: 'Usa "Master Mix (%)" per dosare l\'intero plugin e attiva "Split Compare (A/B)" per vedere istantaneamente lo schermo diviso tra clip originale a sinistra e risultato PLF Color a destra.'
+                      }
+                    ].map((s) => (
+                      <div key={s.n} className="p-4 rounded-lg bg-carbon-950 border border-carbon-800 flex flex-col sm:flex-row gap-3">
+                        <div className="w-7 h-7 rounded bg-cinema-cyan/15 text-cinema-cyan border border-cinema-cyan/30 flex items-center justify-center font-bold flex-shrink-0">
+                          {s.n}
+                        </div>
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-bold text-neutral-100">{s.title}</span>
+                            <span className="text-[10px] px-2 py-0.5 rounded bg-carbon-900 text-cinema-amber border border-carbon-800">
+                              Scope: {s.scope}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-neutral-300 leading-relaxed">{s.body}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 3 Quick Recipes */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                  <div className="p-4 rounded-xl bg-carbon-950 border border-carbon-800 space-y-1.5">
+                    <div className="text-cinema-amber font-bold">RICETTA 1 • Sony a6700 Valle / Bosco</div>
+                    <p className="text-[11px] text-neutral-400 leading-relaxed">
+                      Input: <code>S-Log3 / S-Gamut3.Cine</code> → Output: <code>Rec.709-A</code> → Preset: <code>Alpine Golden Hour</code> → Chroma Warp Foliage Hue <code>-15</code>, Foliage Sat <code>-12</code> → Power Window attiva.
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-carbon-950 border border-carbon-800 space-y-1.5">
+                    <div className="text-cinema-cyan font-bold">RICETTA 2 • DJI Mini 5 Pro D-Log M</div>
+                    <p className="text-[11px] text-neutral-400 leading-relaxed">
+                      Input: <code>DJI Mini 5 Pro D-Log M</code> → Contrast <code>+18</code> → Color Boost <code>+20</code> → Sky/Blue Sat <code>+12</code> → Preset: <code>Teal &amp; Orange Pro</code> (Strength 55%) → Outside Gamma <code>-12</code>.
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-carbon-950 border border-carbon-800 space-y-1.5">
+                    <div className="text-emerald-400 font-bold">RICETTA 3 • Ritratto / Studio Laoum</div>
+                    <p className="text-[11px] text-neutral-400 leading-relaxed">
+                      Preset: <code>Cold Moody Shadows / Warm Skin</code> → Skin Protection <code>90%</code> → Log Pure Black Cleanup <code>85%</code> → Sposta Power Window Center X/Y sul volto o sul synth (Radius <code>0.55</code>).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* MANUAL 2: PLF GRADING v1.1 */}
+            {activeManual === 'plf_grading' && (
+              <div className="space-y-6 font-mono">
+                <div className="p-6 rounded-xl bg-carbon-900/60 border border-cinema-amber/30 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-cinema-amber/15 text-cinema-amber border border-cinema-amber/30 font-bold">
+                      PLF GRADING v1.1 • FULL CST + FILM LAB (305 FPS 4K UHD)
+                    </span>
+                    <span className="text-neutral-400">
+                      Effects &gt; OpenFX &gt; Filters &gt; PLF Film Lab &gt; <strong className="text-neutral-100">PLF Grading</strong>
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-neutral-100">
+                    Manuale Completo PLF Grading v1.1 (Full DaVinci CST + Pellicola 35mm)
+                  </h3>
+                  <p className="text-xs text-neutral-300 leading-relaxed">
+                    <strong className="text-cinema-amber">PLF Grading</strong> unisce in un unico nodo GPU tutte le voci del <strong>Color Space Transform (CST)</strong> di DaVinci Resolve, <strong>16 Film Looks &amp; 3D LUTs</strong> (tra cui le nuove <em>PLF Autumn Rust</em>, <em>PLF Nolan Cinematic</em> e la tua libreria LUT utente), densità cromatica sottrattiva, alazione ottica multi-pass 35mm e grana procedurale animata.
+                  </p>
+                </div>
+
+                <div className="p-6 rounded-xl bg-carbon-900/60 border border-carbon-800 space-y-3 text-xs">
+                  {[
+                    {
+                      n: '1',
+                      title: '1. Color Space Transform (Tutte le voci CST)',
+                      body: 'Contiene tutti i 22 Input/Output Color Space (Sony S-Gamut3.Cine, DaVinci Wide Gamut, DJI D-Gamut, Rec.709/2020, ARRI, RED, ACES...), tutte le 25 Input/Output Gamma (S-Log3, D-Log M, DaVinci Intermediate, Gamma 2.4/2.2, HLG, PQ...), il pulsante Swap, Camera Quick Preset (1 click per Sony/DJI/DWG), Tone Mapping (DaVinci con Adaptation 9.00 e Max Input/Output nits), Gamut Mapping (None / Saturation Compression / ACES) e Advanced (Forward/Inverse OOTF, White Point Adaptation, HDR 203 Nits).'
+                    },
+                    {
+                      n: '2',
+                      title: '2. Creative Look & Libreria LUT 3D',
+                      body: 'Scegli "Neutral Cinema (Clean CST Only)" per usare PLF Grading come puro CST matematico, oppure seleziona tra 12 pellicole analitiche (Kodak 2383 D65/Warm, Portra 400, Gold 200, Fuji Eterna, Velvia, CineStill 800T, Teal & Orange, Nordic Moody, Clean Commercial, Bleach Bypass, Tri-X 400 B&W), le 2 LUT integrate aggiornate (Autumn Rust & Nolan Cinematic) oppure "User LUT Library" per pescare tutte le 10 LUT PLF_*.cube in Documents\\PLF Grading LUTs (con pulsante "+ Add .cube LUT...").'
+                    },
+                    {
+                      n: '3',
+                      title: '3. Basic & Tone',
+                      body: 'Exposure (EV) in stop fisici lineari, Contrast S-Curve & Pivot (0.435), Temperature/Tint, Highlights/Shadows recovery e Film Fade (neri opachi sollevati).'
+                    },
+                    {
+                      n: '4',
+                      title: '4. Color Finishing (Densità Sottrattiva & Pelle)',
+                      body: 'Usa "Color Punch (Density)" (15–30%) per scurire leggermente i colori saturi come la vera pellicola chimica evitando il look digitale. Affina "Skin Tone Hue/Richness" e lo Split Toning su Shadows & Highlights.'
+                    },
+                    {
+                      n: '5',
+                      title: '5. Film Halation (Alazione Ottica 35mm)',
+                      body: 'Attiva "Enable Halation" per generare il bagliore rosso-ambra fisico attorno alle luci forti e ai profili in controluce. Valori consigliati: Strength 30–40%, Threshold 0.72, Radius 30%, Glow Hue +15.'
+                    },
+                    {
+                      n: '6',
+                      title: '6. Film Grain (Grana 35mm / 16mm / 8mm)',
+                      body: 'Grana procedurale animata fotogramma per fotogramma pesata sui medi toni (mantiene puliti i neri e le alte luci). Size 1.0–1.1 = 35mm fine, 1.8 = 16mm vintage, 2.5 = Super 8.'
+                    },
+                    {
+                      n: '7',
+                      title: '7. Vignette & Output',
+                      body: 'Vignetta ellittica morbida, Master Mix (%) per dosare l\'intensità complessiva e Split Compare (A/B) per il confronto immediato.'
+                    }
+                  ].map((s) => (
+                    <div key={s.n} className="p-4 rounded-lg bg-carbon-950 border border-carbon-800 flex flex-col sm:flex-row gap-3">
+                      <div className="w-7 h-7 rounded bg-cinema-amber/15 text-cinema-amber border border-cinema-amber/30 flex items-center justify-center font-bold flex-shrink-0">
+                        {s.n}
+                      </div>
+                      <div className="space-y-1">
+                        <div className="font-bold text-neutral-100">{s.title}</div>
+                        <p className="text-[11px] text-neutral-300 leading-relaxed">{s.body}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* TAB 1: OVERVIEW & ARCHITECTURE */}
         {activeTab === 'overview' && (
