@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CameraCalculator from './components/CameraCalculator';
 import PlfGradingManualSection from './components/PlfGradingManualSection';
+import Apc40ControllerSection from './components/Apc40ControllerSection';
 import LutWorkflowSection from './components/LutWorkflowSection';
 import StoryboardGallery from './components/StoryboardGallery';
 import LightboxModal from './components/LightboxModal';
@@ -81,6 +82,9 @@ export default function App() {
 
         {/* Section 1.8: PLF Grading OpenFX Suite, GPU Color Science & DaVinci Manual */}
         <PlfGradingManualSection />
+
+        {/* Section 1.9: Akai APC40 mkII Hardware Controller for DaVinci Resolve (PC & Mac) */}
+        <Apc40ControllerSection />
 
         {/* Section 2: Storyboard, Video Frame Lessons & Framing Gallery */}
         <StoryboardGallery onSelectStoryboard={setSelectedStoryboard} />
