@@ -104,23 +104,25 @@ export default function Apc40ControllerSection() {
   ];
 
   const colorFaders = [
-    { hw: 'Fader 1 (Ch 1)', target: 'Exposure (HDR Global Exp)', mode: 'Drag UI Calibrato (0.5× con SHIFT)' },
-    { hw: 'Fader 2 (Ch 2)', target: 'Contrast', mode: 'Drag UI Calibrato (0.5× con SHIFT)' },
-    { hw: 'Fader 3 (Ch 3)', target: 'Pivot', mode: 'Drag UI Calibrato (0.5× con SHIFT)' },
-    { hw: 'Fader 4 (Ch 4)', target: 'Saturation', mode: 'Drag UI Calibrato (0.5× con SHIFT)' },
-    { hw: 'Fader 5 (Ch 5)', target: 'Color Temp (Temperatura)', mode: 'Drag UI Calibrato (0.5× con SHIFT)' },
-    { hw: 'Fader 6 (Ch 6)', target: 'Tint (Tinta)', mode: 'Drag UI Calibrato (0.5× con SHIFT)' },
-    { hw: 'Fader 7 (Ch 7)', target: 'Shadows / Dark', mode: 'Drag UI Calibrato (0.5× con SHIFT)' },
-    { hw: 'Fader 8 (Ch 8)', target: 'Highlights / Light', mode: 'Drag UI Calibrato (0.5× con SHIFT)' },
-    { hw: 'Master Fader', target: 'Midtone Detail (o Key Output)', mode: 'Drag UI Calibrato (0.5× con SHIFT)' },
-    { hw: 'Crossfader A/B', target: 'Timeline Wipe (Ctrl+W)', mode: 'Drag Orizzontale Viewer Prima/Dopo' },
+    { hw: 'Fader 1 (Ch 1)', target: 'Exposure (Stop EV via Slope)', mode: 'API SetCDL() Zero-Mouse (0.5× SHIFT)' },
+    { hw: 'Fader 2 (Ch 2)', target: 'Contrast (attorno al Pivot)', mode: 'API SetCDL() Zero-Mouse (0.5× SHIFT)' },
+    { hw: 'Fader 3 (Ch 3)', target: 'Pivot (Fulcro Tonale)', mode: 'API SetCDL() Zero-Mouse (0.5× SHIFT)' },
+    { hw: 'Fader 4 (Ch 4)', target: 'Saturation', mode: 'API SetCDL() Zero-Mouse (0.5× SHIFT)' },
+    { hw: 'Fader 5 (Ch 5)', target: 'Color Temp (Caldo / Freddo)', mode: 'API SetCDL() Zero-Mouse (0.5× SHIFT)' },
+    { hw: 'Fader 6 (Ch 6)', target: 'Tint (Verde / Magenta)', mode: 'API SetCDL() Zero-Mouse (0.5× SHIFT)' },
+    { hw: 'Fader 7 (Ch 7)', target: 'Shadows / Lift (Offset RGB)', mode: 'API SetCDL() Zero-Mouse (0.5× SHIFT)' },
+    { hw: 'Fader 8 (Ch 8)', target: 'Highlights / Gain (Slope RGB)', mode: 'API SetCDL() Zero-Mouse (0.5× SHIFT)' },
+    { hw: 'Master Fader', target: 'Midtones / Gamma (Power RGB)', mode: 'API SetCDL() Zero-Mouse (0.5× SHIFT)' },
+    { hw: 'Crossfader A/B', target: 'Before / After Grade Mix (0% ↔ 100%)', mode: 'API SetCDL() Zero-Mouse' },
   ];
 
   const encoderSummary = [
+    { hw: 'Bank Select (◀ ▶ ▲ ▼)', target: '◀ ▶ Clip/Taglio Prec/Succ • ▲ ▼ Marker (EDIT) / Nodo CDL (COLOR)', extra: 'Navigazione rapida dedicata' },
     { hw: 'Cue Level (Entrambi Layer)', target: 'Timeline Scrubbing (1f lento / 10f veloce)', extra: 'Con SHIFT: salta tra i tagli' },
-    { hw: 'Device Knob 1–3 (EDIT)', target: '1: Zoom Timeline • 2: Volume Audio Clip (dB) • 3: Velocita/Retime (%)', extra: 'Knob 4–8: Opacita, Pan, 1f, Tagli, 5f' },
+    { hw: 'Fader 1–8 + Master (EDIT)', target: 'Vol dB, Opacity, Zoom, Pan, Tilt, Rotate, Crop TB/LR', extra: '100% API SetProperties() (Zero Mouse)' },
+    { hw: 'Device Knob 1–8 (EDIT)', target: '1: Zoom TL • 2: Volume dB • 3: Speed % • 4–8: Opacity, Pan, Tilt, Zoom Clip, Rotate', extra: 'API SetProperties / SetSpeed (0.5× SHIFT)' },
     { hw: 'Track Control 1–8 (COLOR)', target: '1–4: Lift Luma / R / G / B (Offset) • 5–8: Gamma Luma / R / G / B (Power)', extra: 'API SetCDL() + Ring LED live (0.5× SHIFT)' },
-    { hw: 'Device Control 1–8 (COLOR)', target: '1–4: Gain Luma / R / G / B (Slope) • 5: CDL Sat • 6: Nodo • 7: Clip • 8: Scrub', extra: 'API SetCDL() + GetCDL() bidirezionale' },
+    { hw: 'Device Control 1–8 (COLOR)', target: '1–4: Gain Luma / R / G / B (Slope) • 5: CDL Sat • 6: Nodo • 7: Contrast • 8: Exposure', extra: 'API SetCDL() + GetCDL() bidirezionale' },
   ];
 
   return (
@@ -140,7 +142,7 @@ export default function Apc40ControllerSection() {
               APC40 mkII &harr; DaVinci Resolve Studio 21
             </h2>
             <p className="text-sm text-neutral-400 font-mono mt-2 max-w-3xl leading-relaxed">
-              Trasforma l&apos;<strong className="text-neutral-200">Akai APC40 mkII</strong> in una console di montaggio e color grading bidirezionale con feedback LED RGB completo (SysEx Mode 1, throttling 60 Hz, <code className="text-cinema-amber">SetCDL()</code>/<code className="text-cinema-amber">GetCDL()</code> nativi, cambio pagina automatico e calibrazione slider UI). Funziona sia su <strong className="text-cinema-cyan">Windows 10/11 (PC)</strong> sia su <strong className="text-cinema-amber">macOS (Apple Silicon &amp; Intel)</strong>.
+              Trasforma l&apos;<strong className="text-neutral-200">Akai APC40 mkII</strong> in una console di montaggio e color grading bidirezionale con feedback LED RGB completo (SysEx Mode 1, throttling 60 Hz, Fader e Crossfader <strong className="text-emerald-400">100% API Nativa Zero-Mouse</strong> via <code className="text-cinema-amber">SetCDL()</code>/<code className="text-cinema-amber">GetCDL()</code>/<code className="text-cinema-cyan">SetProperties()</code>, navigazione clip su <code className="text-neutral-200">Bank Select</code> e cambio pagina automatico). Funziona su <strong className="text-cinema-cyan">Windows 10/11 (PC)</strong> e <strong className="text-cinema-amber">macOS (Apple Silicon &amp; Intel)</strong>.
             </p>
           </div>
 
@@ -231,8 +233,8 @@ export default function Apc40ControllerSection() {
               <div className="px-4 py-3 bg-carbon-950/90 border-t border-carbon-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-neutral-400">
                 <span>
                   {activeLayer === 'EDIT'
-                    ? 'LAYER 1: EDIT — Montaggio rapido, tagli, trasporto, Proxy/Cache API, Zoom/Volume/Retime e cambio pagina.'
-                    : 'LAYER 2: COLOR — Fader primari/HDR calibrabili, Crossfader Timeline Wipe, Lift/Gamma/Gain SetCDL() sui 16 encoder e nodi 1–8.'}
+                    ? 'LAYER 1: EDIT — Montaggio rapido, Fader Zero-Mouse (Vol/Opacity/Zoom/Pan/Tilt/Rot/Crop), Bank Select ◀ ▶ e cambio pagina.'
+                    : 'LAYER 2: COLOR — Fader Zero-Mouse SetCDL(), Crossfader Mix Prima/Dopo 0–100%, 16 encoder Lift/Gamma/Gain/Contrast/Exposure e Bank Select ◀ ▶.'}
                 </span>
                 <span className="text-cinema-cyan group-hover:underline">Clicca sull&apos;immagine per aprire a schermo intero &rarr;</span>
               </div>
@@ -261,10 +263,10 @@ export default function Apc40ControllerSection() {
               <div className="bg-carbon-900 border border-carbon-800 rounded-xl p-4">
                 <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold mb-1.5">
                   <RefreshCw className="w-4 h-4" />
-                  AUTO-FOLLOW &amp; AUTO-FOCUS
+                  ZERO-MOUSE &amp; BANK SELECT ◀ ▶
                 </div>
                 <p className="text-xs text-neutral-400 leading-relaxed">
-                  Con <strong className="text-neutral-200">USER</strong> attivo, l&apos;APC40 segue automaticamente la pagina aperta in Resolve. L&apos;Auto-Focus porta Resolve in primo piano al tocco di un pad.
+                  Tutti i fader lavorano via API DaVinci (<strong className="text-neutral-200">il mouse non si muove mai</strong>). Le frecce <strong className="text-neutral-200">Bank Select ◀ ▶</strong> scorrono tra le clip e <strong className="text-neutral-200">▲ ▼</strong> cambiano Nodo/Marker.
                 </p>
               </div>
             </div>
