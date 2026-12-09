@@ -1,11 +1,10 @@
 import React from 'react';
-import { Film, Camera, Clapperboard, Music, Sliders, Sparkles, Cpu, Grid, ExternalLink } from 'lucide-react';
+import { Film, Camera, Clapperboard, Music, Sliders, Sparkles, Cpu, ExternalLink } from 'lucide-react';
 
 export default function Navbar({ activeSection, setActiveSection }) {
   const navItems = [
     { id: 'setup', label: 'Camera & Drone', icon: Camera },
     { id: 'plf-grading', label: 'PLF Grading OFX', icon: Cpu },
-    { id: 'apc40-controller', label: 'APC40 MIDI', icon: Grid },
     { id: 'lut-workflow', label: 'LUTs & DaVinci', icon: Sparkles },
     { id: 'calculator', label: 'Calcolatore', icon: Sliders },
     { id: 'storyboard', label: 'Inquadrature', icon: Film },

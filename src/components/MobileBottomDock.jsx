@@ -1,5 +1,5 @@
 import React from 'react';
-import { Camera, Video, Compass, Sun, Clapperboard, Sliders, Film, Sparkles, Cpu, Grid } from 'lucide-react';
+import { Camera, Video, Compass, Sun, Clapperboard, Sliders, Film, Sparkles, Cpu } from 'lucide-react';
 
 export default function MobileBottomDock({ activeSection, onNavigate }) {
   const dockItems = [
@@ -18,15 +18,6 @@ export default function MobileBottomDock({ activeSection, onNavigate }) {
       icon: Cpu,
       action: () => {
         const el = document.getElementById('plf-grading');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }
-    },
-    {
-      id: 'apc40-controller',
-      label: 'APC40',
-      icon: Grid,
-      action: () => {
-        const el = document.getElementById('apc40-controller');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }
     },
