@@ -2,8 +2,8 @@
 
 > Piattaforma registica interattiva per la creazione cinematografica tra le valli orobiche e i laghi lombardi.
 
-- **Camera:** iPhone 16 Pro (Video Cinematografico Normal SDR Rec.709, 4K 24fps/60fps, Ottiche 0.5x–5x)
-- **Drone:** DJI Mini 5 Pro (4K 60fps D-Log M, Cine Mode flight paths)
+- **Camera:** iPhone 16 Pro (Video Cinematografico Normal SDR Rec.709, 4K 60fps sincronizzati, Ottiche 0.5x–5x)
+- **Post-Produzione:** DaVinci Resolve Studio 4K UHD `3840×2160` 60fps (`4K60_RCM_DWG_iPhone_DJI`, Color Science RCM Custom DWG / SDR 100)
 - **Visual Aesthetic:** Denis Villeneuve (*Dune*, *Blade Runner 2049*) & Christopher Nolan (*Inception*, *Oppenheimer*)
 - **Color Pipeline:** DaVinci Wide Gamut / Intermediate ➔ Rec.709 Gamma 2.4 / 2.2
 - **Sound Studio:** Laoum Studio (Expressive E Osmose MPE, Moog Subsequent 37, Roland Juno-X, Korg Minilogue XD, EP-133 K.O. II, Ableton Live 12 + TouchDesigner)

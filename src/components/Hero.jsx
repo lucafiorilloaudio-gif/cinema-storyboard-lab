@@ -27,7 +27,7 @@ export default function Hero({ onExploreStoryboards, onOpenCalculator }) {
 
             <p className="mt-6 text-base sm:text-lg text-neutral-400 font-normal leading-relaxed max-w-3xl">
               Piattaforma registica completa per la creazione cinematografica tra le valli orobiche e i laghi lombardi. 
-              Setup calibrato per <strong className="text-neutral-200">iPhone 16 Pro</strong> (Normal SDR Rec.709), <strong className="text-neutral-200">DJI Mini 5 Pro</strong> (D-Log M 4K 60fps), 
+              Setup calibrato su timeline <strong className="text-cinema-amber">4K UHD 60fps (RCM DWG / SDR 100)</strong> per <strong className="text-neutral-200">iPhone 16 Pro</strong> (4K 60p Normal SDR), <strong className="text-neutral-200">DJI Mini 5 Pro</strong> (4K 60p D-Log M), 
               linguaggio visivo ispirato a <span className="text-cinema-amber font-mono">Denis Villeneuve</span> e <span className="text-cinema-cyan font-mono">Christopher Nolan</span>, 
               e direzione sonora organica firmata <strong className="text-neutral-200">Laoum Studio</strong>.
             </p>
@@ -73,20 +73,20 @@ export default function Hero({ onExploreStoryboards, onOpenCalculator }) {
 
               <div className="space-y-3 font-mono text-xs">
                 <div className="flex items-center justify-between p-2 rounded bg-carbon-850 border border-carbon-800">
-                  <span className="text-neutral-400">Aspect Ratio Master:</span>
-                  <span className="text-neutral-100 font-semibold">2.39:1 Cinemascope</span>
+                  <span className="text-neutral-400">Timeline Master:</span>
+                  <span className="text-neutral-100 font-semibold">3840×2160 • 60 fps (RCM)</span>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded bg-carbon-850 border border-carbon-800">
-                  <span className="text-neutral-400">Camera Gamut:</span>
-                  <span className="text-cinema-amber font-semibold">Rec.709 (Normal SDR)</span>
+                  <span className="text-neutral-400">Working Space:</span>
+                  <span className="text-cinema-amber font-semibold">DWG / Intermediate (SDR 100)</span>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded bg-carbon-850 border border-carbon-800">
-                  <span className="text-neutral-400">Camera Codec:</span>
-                  <span className="text-cinema-cyan font-semibold">4K 24/60p Normal SDR</span>
+                  <span className="text-neutral-400">iPhone 16 Pro:</span>
+                  <span className="text-cinema-cyan font-semibold">4K 60p Normal SDR (Rec.709)</span>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded bg-carbon-850 border border-carbon-800">
-                  <span className="text-neutral-400">Drone Air Space:</span>
-                  <span className="text-neutral-100 font-semibold">4K 60p D-Log M 10-bit</span>
+                  <span className="text-neutral-400">DJI Mini 5 Pro:</span>
+                  <span className="text-neutral-100 font-semibold">4K 60p D-Log M (Gruppo DJI)</span>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded bg-carbon-850 border border-carbon-800">
                   <span className="text-neutral-400">Sound Engine:</span>

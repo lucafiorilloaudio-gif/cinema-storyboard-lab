@@ -193,73 +193,87 @@ export default function LutWorkflowSection() {
   const davinciNodes = [
     {
       node: '01',
-      name: 'RCM / GROUP CST',
-      role: 'Uniformazione iPhone SDR + DJI Log',
-      color: 'border-blue-500/40 bg-blue-500/10 text-blue-400',
-      badge: 'Input Dual-Cam',
+      name: 'NOISE',
+      role: 'Pulizia Sensore & Bilanciamento Preliminare',
+      color: 'border-sky-500/40 bg-sky-500/10 text-sky-400',
+      badge: 'COLOR_CH_STRIP',
       details: [
-        'Progetto RCM Custom: Input Rec.709 Gamma 2.4 → Timeline DWG/DI → Output Rec.709',
-        'Clip iPhone 16 Pro (Normal SDR): entrano già corrette senza nessun nodo CST',
-        'Clip DJI Mini 5 Pro (D-Log M): inserite nel Color Group DJI_Mini5Pro_Log',
-        'Group Pre-Clip: CST (DJI D-Gamut / D-Log M → DaVinci Wide Gamut / Intermediate)'
+        'Progetto RCM Custom: Input Rec.709 / Gamma 2.4 → Timeline DWG / DI (SDR 100)',
+        'Clip DJI Mini 5 Pro: Input = Same as Timeline (MAI Bypass!) nel gruppo "DJI"',
+        'Group Pre-Clip "DJI": CST (DJI D-Gamut / D-Log → DWG / DI) o LUT DJI 65pt',
+        'Nodo 01 NOISE: riduzione rumore spaziale/temporale leggera sulle ombre D-Log M'
       ],
-      tip: 'Su clip DJI imposta Input Color Space = "Same as Timeline" prima di assegnare il Group Pre-Clip, così non avviene alcuna doppia trasformazione.'
+      tip: 'Usa lo script Setup_Progetto_iPhone_DJI_4K60.lua o Raggruppa_Clip_DJI.lua da Workspace > Scripts per creare gruppo, bin e 6 nodi in 1 click!'
     },
     {
       node: '02',
-      name: 'LUT CREATIVA & GAIN',
-      role: 'Carattere Filmico Rec.709',
-      color: 'border-amber-500/40 bg-amber-500/10 text-amber-400',
-      badge: 'PLF 3D Engine',
+      name: 'ESP/CONTR',
+      role: 'Esposizione, Lift, Gain & Pivot',
+      color: 'border-blue-500/40 bg-blue-500/10 text-blue-400',
+      badge: 'Primary Tone',
       details: [
-        'Applica una delle 11 LUT PLF_*_Rec709.cube in uscita Rec.709 (o Timeline/Post-Clip)',
-        'Regola Key Output Gain tra 0.55 e 0.85 sulle riprese iPhone SDR già contrastate',
-        'Regola Offset / Lift / Gain sui nodi pre-LUT per abbinare la densità del drone all\'iPhone',
-        'Bilancia temperatura colore (Warmth/Tint) tra ombra iPhone e D-Log M'
+        'Allinea l\'esposizione delle clip DJI D-Log M al livello delle clip iPhone SDR',
+        'Regola Offset, Lift, Gamma e Gain in spazio DaVinci Wide Gamut',
+        'Usa Contrast e Pivot (0.435) senza chiudere troppo le ombre iPhone',
+        'Monitora il Waveform 0–1023 su Monitoraggio 1080p 60'
       ],
-      tip: 'Lavorando con iPhone SDR in ingresso, partire a Key Output Gain 0.65 evita di chiudere troppo i neri già contrastati dalla camera iOS.'
+      tip: 'Su iPhone 16 Pro Normal SDR basta un micro-aggiustamento di Offset (-0.02 / -0.05) e Lift per pareggiare la densità del drone.'
     },
     {
       node: '03',
-      name: 'HUES & SKINTONES',
-      role: 'Rifinitura Colore & Volti',
-      color: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400',
-      badge: 'Hue Curves',
+      name: 'WB/TEMP',
+      role: 'Bilanciamento Bianco & Match Camere',
+      color: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-400',
+      badge: 'Color Match',
       details: [
-        'Hue vs Hue: sposta i verdi residui verso l\'oliva caldo o ruggine (38°-45°)',
-        'Hue vs Sat: attenua i verdi neon iPhone o i ciano saturi nelle ombre del drone',
-        'Hue vs Lum: dai profondità materica al fogliame e alle rocce dolomitiche',
-        'Protezione Incarnati: verifica i volti sulla Skin Tone Line del Vectorscopio (57°)'
+        'Pareggia Temperatura e Tint tra cielo/erba del Mini 5 Pro e l\'iPhone 16 Pro',
+        'Usa le barre RGB Parade per allineare ombre e alte luci neutre',
+        'Correggi eventuali dominanti verdi o magenta tipiche delle ore di transizione',
+        'Mantieni il punto di bianco uniforme prima di applicare qualsiasi LUT'
       ],
-      tip: 'Usa il contagocce di DaVinci su Hue vs Sat per ridurre subito eventuali accenti verdi digitali sui sentieri al sole.'
+      tip: 'Bilanciando WB/TEMP prima del Nodo LOOK, qualsiasi delle 11 LUT reagirà in modo identico passando da iPhone a Drone.'
     },
     {
       node: '04',
-      name: 'GLOW & DIFFUSIONE',
-      role: 'Morbidezza Ottica Alte Luci',
-      color: 'border-purple-500/40 bg-purple-500/10 text-purple-400',
-      badge: 'Resolve FX',
+      name: 'SAT/COL',
+      role: 'Saturazione, Hues & Protezione Pelle',
+      color: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400',
+      badge: 'Hue Curves',
       details: [
-        'Resolve FX: Glow (oppure Halation con Strength 0.25)',
-        'Shine Threshold: 0.70 - 0.78 (ammorbidisce la nitidezza digitale iPhone)',
-        'Spread: 0.35 - 0.45 per un roll-off organico intorno a cielo e riflessi',
-        'Composite Type: Screen o Soft Light con Opacity 0.14 - 0.20'
+        'Hue vs Hue: armonizza i verdi del bosco tra sensore iPhone e DJI Mini 5 Pro',
+        'Hue vs Sat: desatura ciano e verdi digitali eccessivi al sole',
+        'Color Boost: ravviva i toni spenti preservando gli incarnati',
+        'Verifica i volti sulla Skin Tone Line del Vectorscopio (57°)'
       ],
-      tip: 'Un filo di Glow rimuove l\'eccesso di sharpening nativo dello smartphone avvicinando subito la texture dell\'iPhone al sensore del drone.'
+      tip: 'Usa questo nodo per rendere identici i verdi della vegetazione tra la lente 1x dell\'iPhone e l\'obiettivo f/1.7 del Mini 5 Pro.'
     },
     {
       node: '05',
-      name: 'FINAL POLISH',
-      role: 'Grana 35mm, Vignetta & Clamping',
-      color: 'border-red-500/40 bg-red-500/10 text-red-400',
-      badge: 'Master Output',
+      name: 'LOOK',
+      role: '11 LUT Creative Rec.709 (PLF)',
+      color: 'border-amber-500/40 bg-amber-500/10 text-amber-400',
+      badge: 'PLF 3D Engine',
       details: [
-        'Film Grain: profilo 35mm 250D / 500T a bassa intensità (0.18 - 0.22)',
-        'Vignettatura: Power Window ellittica morbida a -0.05 per guida ottica dello sguardo',
-        'Sharpen leggero solo se necessario sulle riprese morbide in D-Log M',
-        'Verifica Scopes: nessun clipping sopra 1023 e neri solidi tra 0 e 64 IRE'
+        'Applica una delle 11 LUT PLF_*_Rec709.cube (o il plugin PLF Color / PLF Grading)',
+        'Regola Key Output Gain tra 0.55 e 0.85 su clip iPhone SDR già contrastate',
+        'Usa il plugin PLF Color in questo slot per look Teal & Orange con neri puri',
+        'Group Post-Clip lasciato vuoto: ogni look è dosabile clip per clip'
       ],
-      tip: 'Metti Grana e Output sul nodo finale della Timeline: così tutte le clip iPhone e Drone avranno la stessa grana continua al cambio inquadratura.'
+      tip: 'Su 4K 60fps in DWG / SDR 100 le 11 LUT PLF_*_Rec709.cube mantengono le luci morbide grazie all\'Output DRT DaVinci.'
+    },
+    {
+      node: '06',
+      name: 'DET/GRAIN',
+      role: 'Glow, Grana 35mm & Dettaglio Finale',
+      color: 'border-red-500/40 bg-red-500/10 text-red-400',
+      badge: 'Master Polish',
+      details: [
+        'Film Grain: profilo 35mm fine (0.18–0.22) per fondere la grana tra iPhone e DJI',
+        'Glow / Halation leggero (Opacity 0.14–0.20) per ammorbidire i contorni iPhone',
+        'Micro-sharpening solo se necessario sulle clip morbide in D-Log M',
+        'Vignettatura ellittica morbida (-0.05) e verifica Scopes 0–1023'
+      ],
+      tip: 'Tutti e 6 i nodi (NOISE → ESP/CONTR → WB/TEMP → SAT/COL → LOOK → DET/GRAIN) sono pre-caricati in automatico da COLOR_CH_STRIP.drx!'
     }
   ];
 
@@ -303,7 +317,7 @@ export default function LutWorkflowSection() {
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
-              5 Nodi DaVinci
+              6 Nodi &amp; 4K60 RCM
             </button>
             <button
               onClick={() => setActiveTab('iphone')}
@@ -445,23 +459,23 @@ export default function LutWorkflowSection() {
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-6 border-b border-carbon-800">
                 <div>
                   <div className="text-xs font-mono text-cinema-amber tracking-wider uppercase mb-1">
-                    PIPELINE DI POST-PRODUZIONE DUAL-CAMERA
+                    CHANNEL STRIP NEUTRA + PIPELINE 4K UHD 60FPS
                   </div>
                   <h3 className="text-xl font-mono font-bold text-neutral-100">
-                    Sequenza a 5 Nodi per iPhone 16 Pro (SDR) & DJI Mini 5 Pro (D-Log M)
+                    Channel Strip a 6 Nodi (<code className="text-cinema-cyan">COLOR_CH_STRIP.drx</code>) &amp; RCM 4K 60fps
                   </h3>
                   <p className="text-xs font-mono text-neutral-400 mt-1">
-                    Struttura non distruttiva in DaVinci Resolve Studio per fondere clip normali Rec.709 dell'iPhone con le clip logaritmiche a 10-bit del drone.
+                    Applicata automaticamente su tutte le clip iPhone 16 Pro (Normal SDR) e DJI Mini 5 Pro (D-Log M) insieme su timeline 3840×2160 60fps.
                   </p>
                 </div>
                 <div className="flex items-center gap-2 font-mono text-xs text-neutral-400 bg-carbon-950 px-3 py-1.5 rounded-lg border border-carbon-800">
                   <Film className="w-4 h-4 text-cinema-cyan" />
-                  DaVinci Resolve Studio 18 / 19
+                  Preset: 4K60_RCM_DWG_iPhone_DJI
                 </div>
               </div>
 
               {/* Node Flow Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {davinciNodes.map((n) => (
                   <div
                     key={n.node}
@@ -508,12 +522,12 @@ export default function LutWorkflowSection() {
               <div className="flex items-center justify-between mb-4">
                 <div className="font-mono text-sm font-bold text-neutral-100 flex items-center gap-2">
                   <Sliders className="w-4 h-4 text-cinema-amber" />
-                  Riepilogo Parametri RCM Dual-Camera (iPhone SDR + DJI D-Log M)
+                  Riepilogo Impostazioni Progetto 4K 60fps (<code className="text-cinema-amber">4K60_RCM_DWG_iPhone_DJI</code>)
                 </div>
                 <button
                   onClick={() =>
                     copyToClipboard(
-                      'Color Science: DaVinci YRGB Color Managed (Custom)\nInput Color Space (iPhone SDR): Rec.709 Gamma 2.4\nTimeline Color Space: DaVinci Wide Gamut / DaVinci Intermediate\nOutput Color Space: Rec.709 Gamma 2.4 (Tone Mapping: DaVinci)\nDJI Mini 5 Pro Group Pre-Clip CST: DJI D-Gamut (o Rec.709) / DJI D-Log (o D-Log M) -> DWG / DaVinci Intermediate',
+                      'Project Preset: 4K60_RCM_DWG_iPhone_DJI\nTimeline: 3840x2160 (4K UHD) | 60 fps | Mismatch: Scale full frame with crop (scaleToCrop) | Monitoring: 1080p 60\nColor Science: DaVinci YRGB Color Managed (Custom, Separate color space and gamma = ON, Color space aware tools = ON)\nInput: Rec.709 / Gamma 2.4 | Timeline: DaVinci WG / DaVinci Intermediate (SDR 100) | Output: Rec.709 / Gamma 2.4 (Input & Output DRT: DaVinci)\nDJI Mini 5 Pro: Input Color Space = Same as Timeline (MAI Bypass!) -> Group "DJI" Pre-Clip CST: DJI D-Gamut / DJI D-Log -> DWG / DI (Tone/Gamut Mapping: None)\nBins: 01_iPhone_16_Pro_SDR | 02_DJI_Mini_5_Pro_Log | 03_Audio_Musica | 6-Node Strip: COLOR_CH_STRIP.drx',
                       'rcm_block'
                     )
                   }
@@ -527,7 +541,7 @@ export default function LutWorkflowSection() {
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>Copia Parametri RCM</span>
+                      <span>Copia Preset 4K60</span>
                     </>
                   )}
                 </button>
@@ -535,24 +549,24 @@ export default function LutWorkflowSection() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
                 <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-850">
-                  <div className="text-neutral-400 text-[10px] uppercase">Progetto RCM</div>
-                  <div className="text-cinema-amber font-semibold mt-0.5">DaVinci Color Managed</div>
-                  <div className="text-neutral-300 text-[11px]">Input: Rec.709 Gamma 2.4</div>
+                  <div className="text-neutral-400 text-[10px] uppercase">Timeline &amp; Monitoring</div>
+                  <div className="text-cinema-amber font-semibold mt-0.5">3840×2160 • 60 fps</div>
+                  <div className="text-neutral-300 text-[11px]">Scale full frame with crop · 1080p 60</div>
                 </div>
                 <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-850">
-                  <div className="text-neutral-400 text-[10px] uppercase">Timeline Working</div>
-                  <div className="text-cinema-cyan font-semibold mt-0.5">DaVinci Wide Gamut</div>
-                  <div className="text-neutral-300 text-[11px]">DaVinci Intermediate</div>
+                  <div className="text-neutral-400 text-[10px] uppercase">RCM Custom (Separate CS/γ ON)</div>
+                  <div className="text-cinema-cyan font-semibold mt-0.5">DaVinci WG / Intermediate</div>
+                  <div className="text-neutral-300 text-[11px]">SDR 100 nits · In/Out Rec.709 γ2.4</div>
                 </div>
                 <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-850">
-                  <div className="text-neutral-400 text-[10px] uppercase">Gruppo DJI Drone</div>
-                  <div className="text-neutral-100 font-semibold mt-0.5">DJI_Mini5Pro_Log</div>
-                  <div className="text-neutral-300 text-[11px]">Pre-Clip CST D-Log M → DWG</div>
+                  <div className="text-neutral-400 text-[10px] uppercase">Gruppo DJI (No Doppia Conv.)</div>
+                  <div className="text-neutral-100 font-semibold mt-0.5">Same as Timeline (MAI Bypass)</div>
+                  <div className="text-neutral-300 text-[11px]">Pre-Clip CST D-Log → DWG · Post vuoto</div>
                 </div>
                 <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-850">
-                  <div className="text-neutral-400 text-[10px] uppercase">Master Output</div>
-                  <div className="text-emerald-400 font-semibold mt-0.5">Rec.709 Gamma 2.4</div>
-                  <div className="text-neutral-300 text-[11px]">DRT DaVinci (SDR 100 nits)</div>
+                  <div className="text-neutral-400 text-[10px] uppercase">Bin &amp; Channel Strip 1-Click</div>
+                  <div className="text-emerald-400 font-semibold mt-0.5">COLOR_CH_STRIP.drx (6 Nodi)</div>
+                  <div className="text-neutral-300 text-[11px]">Script: Setup_Progetto_iPhone_DJI_4K60.lua</div>
                 </div>
               </div>
             </div>
@@ -583,7 +597,7 @@ export default function LutWorkflowSection() {
                         1
                       </span>
                       <div className="text-neutral-300">
-                        Apri <span className="text-neutral-100 font-semibold">Impostazioni → Fotocamera → Registra Video</span> e scegli <span className="text-cinema-amber font-bold">4K a 24 fps</span> (cinema/dialoghi) oppure <span className="text-cinema-cyan font-bold">4K a 60 fps</span> (movimenti fluidi e slow-mo).
+                        Apri <span className="text-neutral-100 font-semibold">Impostazioni → Fotocamera → Registra Video</span> e scegli <span className="text-cinema-amber font-bold">4K a 60 fps</span> per avere sincronia 1:1 nativa con il DJI Mini 5 Pro sulla timeline 4K 60fps.
                       </div>
                     </div>
                     <div className="flex items-start gap-2.5">
@@ -633,49 +647,49 @@ export default function LutWorkflowSection() {
                   <div className="p-3.5 rounded-lg bg-red-500/15 border border-red-500/40 text-red-200 font-mono text-xs mb-4">
                     <div className="flex items-center gap-2 font-bold text-red-300 mb-1">
                       <AlertCircle className="w-4 h-4" />
-                      REGOLA FONDAMENTALE: NIENTE HDR / LOG SU IPHONE
+                      REGOLA FONDAMENTALE: NIENTE HDR / LOG SU IPHONE · MAI BYPASS SU DJI
                     </div>
-                    Se registri in HDR o Dolby Vision e importi su timeline Rec.709, i colori risultano slavati o bruciati. Tenendo iPhone in <span className="text-white font-bold underline">Normal SDR Rec.709</span> e gestendo solo il <span className="text-white font-bold underline">DJI Mini 5 Pro</span> tramite il Gruppo <code className="text-cinema-cyan">DJI_Mini5Pro_Log</code>, le due camere coincidono al volo!
+                    Tieni iPhone in <span className="text-white font-bold underline">Normal SDR Rec.709</span> e su DJI imposta <code className="text-cinema-cyan">Input Color Space → Same as Timeline</code> (MAI <code className="text-red-300">Bypass Color Management</code>, che salterebbe anche l'Output Transform!). La conversione avviene solo nel <code className="text-cinema-cyan">Group Pre-Clip "DJI"</code>.
                   </div>
 
                   <div className="space-y-3 font-mono text-xs">
                     <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-850 flex justify-between items-center">
                       <div>
-                        <div className="text-neutral-100 font-semibold">Project Color Science</div>
-                        <div className="text-neutral-400 text-[11px]">Project Settings → Color Management</div>
+                        <div className="text-neutral-100 font-semibold">Progetto 4K 60fps &amp; Scaling</div>
+                        <div className="text-neutral-400 text-[11px]">3840×2160 • 60fps • Monitoring 1080p 60</div>
                       </div>
                       <span className="text-cinema-amber font-bold bg-carbon-900 px-2 py-1 rounded border border-carbon-800">
-                        DaVinci YRGB Color Managed
+                        Scale full frame with crop
                       </span>
                     </div>
 
                     <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-850 flex justify-between items-center">
                       <div>
-                        <div className="text-neutral-100 font-semibold">Clip iPhone 16 Pro (Normal)</div>
-                        <div className="text-neutral-400 text-[11px]">Input Color Space Progetto</div>
+                        <div className="text-neutral-100 font-semibold">RCM Custom (Separate CS &amp; γ ON)</div>
+                        <div className="text-neutral-400 text-[11px]">In: Rec.709 γ2.4 • TL: DWG/DI SDR 100 • Out: γ2.4</div>
                       </div>
                       <span className="text-emerald-400 font-bold bg-carbon-900 px-2 py-1 rounded border border-carbon-800">
-                        Rec.709 / Gamma 2.4
+                        Input/Out DRT: DaVinci
                       </span>
                     </div>
 
                     <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-850 flex justify-between items-center">
                       <div>
-                        <div className="text-neutral-100 font-semibold">Clip DJI Mini 5 Pro (D-Log M)</div>
-                        <div className="text-neutral-400 text-[11px]">Clip Input → Same as Timeline</div>
+                        <div className="text-neutral-100 font-semibold">Clip DJI + Channel Strip</div>
+                        <div className="text-neutral-400 text-[11px]">Group "DJI" Pre-Clip CST + COLOR_CH_STRIP.drx</div>
                       </div>
                       <span className="text-cinema-cyan font-bold bg-carbon-900 px-2 py-1 rounded border border-carbon-800">
-                        Group DJI_Mini5Pro_Log
+                        Bin: 01_iPhone / 02_DJI / 03_Audio
                       </span>
                     </div>
 
                     <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-850 flex justify-between items-center">
                       <div>
-                        <div className="text-neutral-100 font-semibold">Playback Zero Lag</div>
-                        <div className="text-neutral-400 text-[11px]">Editing fluido H.265 4K60</div>
+                        <div className="text-neutral-100 font-semibold">Automazione Lua 1-Click</div>
+                        <div className="text-neutral-400 text-[11px]">Workspace → Scripts → Utility</div>
                       </div>
                       <span className="text-neutral-200 font-bold bg-carbon-900 px-2 py-1 rounded border border-carbon-800">
-                        Proxy 1/4 + Cache Smart
+                        Setup_Progetto_iPhone_DJI_4K60
                       </span>
                     </div>
                   </div>
@@ -684,10 +698,10 @@ export default function LutWorkflowSection() {
                 <div className="mt-6 pt-4 border-t border-carbon-800">
                   <div className="flex items-center gap-2 font-mono text-xs font-bold text-neutral-100 mb-2">
                     <Settings className="w-4 h-4 text-cinema-amber" />
-                    Come evitare il lag durante il montaggio (iPhone H.265 + DJI 10-bit)
+                    Script 1-Click &amp; Playback Zero Lag (H.265 4K 60fps)
                   </div>
                   <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-800 text-xs font-mono text-neutral-300 leading-relaxed">
-                    In <span className="text-neutral-100 font-semibold">Playback → Timeline Proxy Resolution</span> imposta <span className="text-cinema-amber font-bold">Quarter (1/4)</span> e in <span className="text-neutral-100 font-semibold">Render Cache</span> scegli <span className="text-cinema-cyan font-bold">Smart</span>. Genera i proxy DNxHR LB con tasto destro su tutte le clip del Media Pool per montare a 60fps reali anche su laptop.
+                    Lancia <code className="text-cinema-cyan">Setup_Progetto_iPhone_DJI_4K60.lua</code> (o <code className="text-cinema-cyan">Raggruppa_Clip_DJI.lua</code>) da <span className="text-neutral-100 font-semibold">Workspace → Scripts</span> per configurare tutto e salvare il preset <code className="text-cinema-amber">4K60_RCM_DWG_iPhone_DJI</code>. In editing usa <span className="text-cinema-amber font-bold">Proxy 1/4</span> + <span className="text-cinema-cyan font-bold">Render Cache: Smart</span>.
                   </div>
                 </div>
               </div>

@@ -6,7 +6,7 @@ export default function CameraCalculator() {
   const [activeTab, setActiveTab] = useState('camera'); // 'camera' | 'drone'
   const [selectedFocal, setSelectedFocal] = useState(1); // default 1x (24-35mm)
   const [recordFps, setRecordFps] = useState(60);
-  const [timelineFps, setTimelineFps] = useState(24);
+  const [timelineFps, setTimelineFps] = useState(60);
   const [lighting, setLighting] = useState('sunny');
   const [copiedIndex, setCopiedIndex] = useState(null);
 
@@ -25,21 +25,39 @@ export default function CameraCalculator() {
   const isSlowMo = recordFps > timelineFps;
 
   const getRetimeAdvice = () => {
-    if (recordFps === 60 && (timelineFps === 30 || timelineFps === 24 || timelineFps === 29.97)) {
+    if (recordFps === 60 && timelineFps === 60) {
+      return {
+        process: 'Native 1:1 (Nessun Retime)',
+        desc: 'Massima fluidità 4K 60p nativa per iPhone 16 Pro e DJI Mini 5 Pro insieme su timeline 60fps!'
+      };
+    }
+    if (recordFps === 120 && timelineFps === 60) {
+      return {
+        process: 'Nearest (50% Slow-Mo 2x su 60p)',
+        desc: 'Rallentatore DJI 120fps perfettamente fluido al 50% sulla timeline 4K 60fps senza Optical Flow.'
+      };
+    }
+    if (recordFps === 60 && (timelineFps === 29.97 || timelineFps === 24)) {
       return {
         process: 'Nearest (o Clip Attributes 24/30p)',
-        desc: 'Tutti i fotogrammi reali a 60fps esistono già nel file! Zero rendering, zero lag, fluidità 100% in tempo reale.'
+        desc: 'Slow-motion naturale: tutti i fotogrammi reali a 60fps esistono già nel file con zero lag.'
       };
     }
     if (recordFps === 120) {
       return {
         process: 'Nearest (Clip Attributes)',
-        desc: 'Super slow motion al 20% su DJI Mini 5 Pro. Evita Optical Flow per non sovraccaricare la GPU.'
+        desc: 'Super slow motion su DJI Mini 5 Pro. Evita Optical Flow per non sovraccaricare la GPU.'
+      };
+    }
+    if (recordFps === 24 && timelineFps === 60) {
+      return {
+        process: 'Sconsigliato (24p su 60p)',
+        desc: 'Evita 24p su timeline 60p: gira sempre a 60fps su iPhone e Drone per sincronia 1:1 senza scatti.'
       };
     }
     return {
-      process: 'Nearest (Native 24p)',
-      desc: 'Velocità reale 1:1 fluida e cinematografica (es. dialoghi o iPhone 4K 24fps).'
+      process: 'Nearest (Native)',
+      desc: 'Velocità reale 1:1 fluida e cinematografica senza interpolazione.'
     };
   };
 
@@ -135,7 +153,7 @@ export default function CameraCalculator() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-neutral-500">Frame Rate:</span>
-                      <span className="text-neutral-200">4K 24fps / 60fps</span>
+                      <span className="text-neutral-200">4K 60fps (1:1 con Drone)</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-neutral-500">Ottiche Native:</span>
@@ -205,7 +223,7 @@ export default function CameraCalculator() {
                 <div className="p-3.5 rounded-lg bg-carbon-850 border border-cinema-cyan/40 text-xs font-mono text-neutral-300 flex items-start gap-2.5">
                   <Info className="w-4 h-4 text-cinema-cyan shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-cinema-cyan">Regola d'Oro iPhone 16 Pro (Normal SDR):</strong> Disattiva <em>Video HDR</em> e <em>Apple Log</em> in Impostazioni → Fotocamera → Registra Video. Il profilo standard Rec.709 evita clip bruciate/sovraesposte in DaVinci e applica le 11 LUT creative direttamente sul segnale già bilanciato!
+                    <strong className="text-cinema-cyan">Regola d'Oro iPhone 16 Pro (Normal SDR):</strong> Disattiva <em>Video HDR</em> e <em>Apple Log</em> in Impostazioni → Fotocamera → Registra Video e seleziona <strong>4K a 60 fps</strong>. Il profilo standard Rec.709 si aggancia nativamente alla timeline 4K 60fps in RCM insieme al DJI Mini 5 Pro senza sbiancamenti!
                   </div>
                 </div>
               </div>
@@ -218,9 +236,9 @@ export default function CameraCalculator() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div className="p-6 rounded-xl bg-carbon-900 border border-carbon-800 space-y-3">
               <div className="text-xs font-mono text-cinema-cyan font-semibold">PROFILO 10-BIT D-LOG M</div>
-              <h3 className="text-lg font-bold text-neutral-100 font-sans">4K 60fps con Shutter a 1/120s</h3>
+              <h3 className="text-lg font-bold text-neutral-100 font-sans">4K 60fps nativo in timeline 4K 60p</h3>
               <p className="text-xs text-neutral-400 leading-relaxed font-sans">
-                Registra sempre a 60fps in D-Log M. Rallentato sulla timeline di DaVinci a 24fps o 30fps otterrai movimenti d'aria fluttuanti e fluidi, con aggancio cromatico perfetto alle clip SDR di iPhone tramite RCM.
+                Registra a 60fps in D-Log M per volare in sincronia 1:1 con l'iPhone sulla timeline 4K 60fps (oppure usa 4K 120fps per un slow-motion al 50% fluido).
               </p>
             </div>
 
@@ -273,14 +291,14 @@ export default function CameraCalculator() {
                 ))}
               </div>
               <p className="text-[11px] text-neutral-500 font-mono mt-1.5">
-                {recordFps === 24 ? 'iPhone/Cinema 24p reale' : recordFps === 60 ? 'Slow motion 2.5x (iPhone & Drone)' : 'Super slow motion 5x (DJI Mini 5 Pro)'}
+                {recordFps === 24 ? 'Evita 24p su timeline 60p' : recordFps === 60 ? 'Standard attivo 1:1 (iPhone & Drone)' : 'Slow-mo 50% su 60p (DJI Mini 5 Pro)'}
               </p>
             </div>
 
             <div>
               <label className="block text-xs font-mono text-neutral-400 mb-2 uppercase">2. TIMELINE PROGETTO (DAVINCI)</label>
-              <div className="grid grid-cols-2 gap-2">
-                {[24, 29.97].map((fps) => (
+              <div className="grid grid-cols-3 gap-2">
+                {[60, 29.97, 24].map((fps) => (
                   <button
                     key={fps}
                     onClick={() => setTimelineFps(fps)}
@@ -295,7 +313,7 @@ export default function CameraCalculator() {
                 ))}
               </div>
               <p className="text-[11px] text-neutral-500 font-mono mt-1.5">
-                {timelineFps === 24 ? 'Cinema puro standard' : 'Perfetto per web, social & 60p conform'}
+                {timelineFps === 60 ? 'Progetto 4K60 attivo (iPhone + DJI insieme)' : timelineFps === 29.97 ? 'Conform web / social 30p' : 'Cinema 24p classico'}
               </p>
             </div>
 
@@ -350,8 +368,8 @@ export default function CameraCalculator() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-xl font-bold text-neutral-100 font-sans">DaVinci Resolve Dual-Camera Color Cheat-Sheet</h3>
-              <p className="text-xs text-neutral-400 font-mono">Parametri RCM per uniformare iPhone 16 Pro (Normal SDR Rec.709) e DJI Mini 5 Pro (D-Log M) in DaVinci Wide Gamut</p>
+              <h3 className="text-xl font-bold text-neutral-100 font-sans">DaVinci Resolve 4K 60fps — RCM &amp; Preset Progetto</h3>
+              <p className="text-xs text-neutral-400 font-mono">Preset esatto <code className="text-cinema-amber">4K60_RCM_DWG_iPhone_DJI</code> per fondere iPhone 16 Pro (Normal SDR) e DJI Mini 5 Pro (D-Log M) su timeline 3840×2160 60fps</p>
             </div>
             <span className="text-xs font-mono px-2.5 py-1 rounded bg-carbon-800 text-neutral-400 border border-carbon-700">
               1-CLICK COPY
