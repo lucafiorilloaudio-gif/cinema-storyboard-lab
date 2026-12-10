@@ -1,51 +1,35 @@
-export const SONY_A6700_GUIDE = {
-  name: "Sony Alpha 6700 + Sony E 18-135mm F3.5-5.6 OSS",
-  type: "Cinema Setup APS-C All-In-One (Unica Ottica Tuttofare)",
-  lensModel: "Sony E 18-135mm F3.5-5.6 OSS (Focale FF Equivalente: 27mm - 202.5mm)",
-  filterDiameter: "Filettatura Filtri: 55mm",
-  colorProfile: "S-Log3 / S-Gamut3.Cine (14+ stops di gamma dinamica a 10-bit 4:2:2)",
-  dualBaseISO: {
-    base1: { 
-      iso: 800, 
-      use: "Luce diurna piena in esterno. Usalo a 18mm F/3.5 per panorami e campi larghi con filtro ND4 o ND8." 
-    },
-    base2: { 
-      iso: 2500, 
-      use: "Notturna, interni al buio e riprese teleobiettivo (70-135mm F/5.6). Passando a ISO 2500 compensi l'apertura F/5.6 ottenendo un'immagine pulita a zero rumore!" 
-    }
-  },
+export const IPHONE_16_PRO_GUIDE = {
+  name: "iPhone 16 Pro (Normal Video SDR)",
+  type: "Cinema Setup Handheld Pure — Zero Accessori Esterni",
+  lensModel: "Tri-Camera Pro Fusion: 0.5x (13mm), 1x (24/28/35mm), 2x (48mm), 5x (120mm)",
+  colorProfile: "Modalità Video Standard SDR Rec.709 (NO Apple Log, NO HDR Video)",
   focalRanges: [
     {
-      range: "18mm (Equiv. 27mm)",
-      aperture: "F/3.5 (Massima apertura dell'ottica)",
-      role: "Campi Lunghi, Scale Contrast, Architettura e Interni",
-      technique: "Usalo per le inquadrature ampie di stanze buie (come la reference REF-01) o per la grandiosità della Presolana. A 18mm hai la massima luminosità (F/3.5) e una profondità di campo estesa."
+      range: "0.5x (13mm)",
+      aperture: "f/2.2 Ultra-Wide",
+      role: "Campi Lunghi, Interni & Architettura Monumentale",
+      technique: "Usalo per le inquadrature ampie di ambienti stretti, architetture storiche o la grandiosità della Presolana. Massima profondità di campo per tenere tutto a fuoco dal primo piano all'infinito."
     },
     {
-      range: "35mm (Equiv. 52.5mm)",
-      aperture: "F/4.0",
-      role: "Visione Naturale dell'Occhio Umano (David Fincher / Nolan)",
-      technique: "La focale perfetta per camminate, vicoli storici e inquadrature medie a figura intera. Prospettiva neutra senza distorsioni grandangolari."
+      range: "1x (24mm - 35mm)",
+      aperture: "f/1.78 Fusion 48MP",
+      role: "Visione Naturale Cinematografica (Fincher / Nolan)",
+      technique: "La focale principale e più nitida del sensore 48MP. Tocca '1x' per scorrere tra 24mm, 28mm e 35mm: prospettiva cinematografica naturale per camminate a mano libera nei vicoli e campi medi."
     },
     {
-      range: "50mm - 70mm (Equiv. 75-105mm)",
-      aperture: "F/4.5 - F/5.0",
-      role: "Mezzi Primi Piani (MCU), Over-The-Shoulder e Ritratti di Sabrina",
-      technique: "Elimina ogni distorsione del viso rendendo i lineamenti armoniosi ed eleganti. Ottimo per inquadrature laterali alla porta (come la reference REF-03)."
+      range: "2x (48mm)",
+      aperture: "f/1.78 Optical Crop",
+      role: "Mezzi Primi Piani (MCU), Over-The-Shoulder & Ritratti",
+      technique: "Usa il sensore centrale senza distorsioni grandangolari sul viso. Perfetto per ritratti di Sabrina, espressioni raccolte, inquadrature laterali alla porta o dialoghi intimi."
     },
     {
-      range: "100mm - 135mm (Equiv. 150-202.5mm)",
-      aperture: "F/5.6",
-      role: "Compressione Spaziale Estrema & Bokeh Cinematografico",
-      technique: "IL SEGRETO DEL BOKEH CON IL 18-135mm: Anche se il diaframma è F/5.6, impostando la focale a 135mm e posizionando il soggetto a 2-3 metri con lo sfondo lontano a 15-20 metri, la compressione ottica del teleobiettivo produce uno sfondo completamente sfuocato e vellutato! Di notte attiva ISO 2500."
+      range: "5x (120mm)",
+      aperture: "f/2.8 Tetraprismo",
+      role: "Compressione Spaziale & Bokeh Ottico Naturale",
+      technique: "IL SEGRETO DEL BOKEH SU IPHONE: Seleziona 5x (120mm) tenendo il soggetto a 2–3 metri e lo sfondo lontano. La compressione del tetraprismo f/2.8 isola il soggetto con sfocato ottico reale e zero artefatti digitali."
     }
   ],
-  stabilization: "Doppia Stabilizzazione Attiva: Optical SteadyShot (OSS) integrato nella lente + IBIS del sensore a 5 assi della a6700 per riprese a mano libera fluide senza gimbal.",
-  ndGuide: [
-    { name: "Filtro ND4 / ND8 (Filetto 55mm)", scenario: "Alba, tramonto, giornate invernali coperte o boschi montani a 1/50s" },
-    { name: "Filtro ND16 / ND32 (Filetto 55mm)", scenario: "Luce solare diurna sui laghi (Idro/Garda) e valli aperte a ISO 800" },
-    { name: "Filtro ND64 (Filetto 55mm)", scenario: "Sole a picco in quota sui passi alpini (Presolana, Vivione, San Marco)" }
-  ]
+  stabilization: "Stabilizzazione Ottica OIS su sensore a spostamento di 2ª generazione: riprese fluide a mano libera senza rig o stabilizzatori esterni.",
 };
 
 export const DJI_MINI_5_PRO_GUIDE = {
@@ -60,7 +44,7 @@ export const DJI_MINI_5_PRO_GUIDE = {
     { name: "ActiveTrack 360° Parallel Tracking", desc: "Inseguimento laterale fluido della figura che cammina sui sentieri montani" }
   ],
   rulesAndTips: [
-    "Usa sempre filtri ND (ND8, ND16, ND32) per bloccare l'otturatore a 1/120s a 60fps",
+    "Usa sempre i filtri ND dedicati al drone (ND8, ND16, ND32, ND64) per bloccare l'otturatore a 1/120s a 60fps",
     "Evita movimenti di camera simultanei: muovi il drone su un solo asse (rettilineo puro o 90° Nadir) per monumentalità cinematografica",
     "Vola vicino a elementi di primo piano (rocce, cime degli alberi) per generare parallasse visivo e velocità cinematografica",
     "Monitora sempre il vento di cresta sui passi alpini (Presolana, Vivione, San Marco)"
@@ -69,44 +53,42 @@ export const DJI_MINI_5_PRO_GUIDE = {
 
 export const DAVINCI_CST_PRESETS = [
   {
-    title: "Sony a6700 (S-Log3) ➔ DaVinci Wide Gamut (Working Space)",
-    type: "Input Transform (Clip Level)",
+    title: "iPhone 16 Pro (Normal SDR) ➔ DaVinci Color Managed",
+    type: "Project Input (Clip Rec.709)",
     params: {
-      "Input Color Space": "Sony S-Gamut3.Cine",
-      "Input Gamma": "Sony S-Log3",
-      "Output Color Space": "DaVinci Wide Gamut",
-      "Output Gamma": "DaVinci Intermediate",
-      "Tone Mapping": "None",
-      "Gamut Mapping": "None"
+      "Color Science": "DaVinci YRGB Color Managed (Custom)",
+      "Input Color Space": "Rec.709 / Gamma 2.4 (Nativo)",
+      "Timeline Working Space": "DaVinci Wide Gamut / Intermediate",
+      "HDR / Apple Log": "Disattivati su iPhone (SDR puro)",
+      "CST sul Nodo Clip": "NON necessario (gestito da RCM)"
     },
-    codeSnippet: `// Node 01: CST Sony S-Log3 to DaVinci Intermediate
-Input Color Space: Sony S-Gamut3.Cine
-Input Gamma: Sony S-Log3
-Output Color Space: DaVinci Wide Gamut
-Output Gamma: DaVinci Intermediate
-Tone Mapping: None`
+    codeSnippet: `// Project Settings -> Color Management (RCM Custom)
+Color Science: DaVinci YRGB Color Managed
+Input Color Space: Rec.709 Gamma 2.4 (Automatico su clip iPhone SDR)
+Timeline Color Space: DaVinci Wide Gamut / DaVinci Intermediate
+Output Color Space: Rec.709 Gamma 2.4 (DRT: DaVinci)`
   },
   {
-    title: "DJI Mini 5 Pro (D-Log M) ➔ DaVinci Wide Gamut (Working Space)",
-    type: "Input Transform (Clip Level)",
+    title: "DJI Mini 5 Pro (D-Log M) ➔ DaVinci Wide Gamut (Group Pre-Clip)",
+    type: "Input Transform (Group Pre-Clip)",
     params: {
-      "Input Color Space": "Rec.709",
-      "Input Gamma": "DJI D-Log M",
+      "Clip Input Override": "Same as Timeline (Bypass auto)",
+      "Input Color Space": "DJI D-Gamut (o Rec.709)",
+      "Input Gamma": "DJI D-Log (o D-Log M)",
       "Output Color Space": "DaVinci Wide Gamut",
       "Output Gamma": "DaVinci Intermediate",
-      "Tone Mapping": "None",
-      "Gamut Mapping": "None"
+      "Tone Mapping": "None"
     },
-    codeSnippet: `// Node 01: CST DJI D-Log M to DaVinci Intermediate
-Input Color Space: Rec.709
-Input Gamma: DJI D-Log M
+    codeSnippet: `// Group Pre-Clip (DJI_Mini5Pro_Log): CST D-Log M -> DWG
+Input Color Space: DJI D-Gamut (o Rec.709)
+Input Gamma: DJI D-Log (o DJI D-Log M)
 Output Color Space: DaVinci Wide Gamut
 Output Gamma: DaVinci Intermediate
 Tone Mapping: None`
   },
   {
     title: "Master Output: DaVinci Wide Gamut ➔ Rec.709 Gamma 2.4 / 2.2",
-    type: "Timeline Output Transform (Timeline Node)",
+    type: "Output Transform (RCM o Timeline Node)",
     params: {
       "Input Color Space": "DaVinci Wide Gamut",
       "Input Gamma": "DaVinci Intermediate",
@@ -115,7 +97,7 @@ Tone Mapping: None`
       "Tone Mapping Method": "DaVinci",
       "Gamut Mapping Method": "Saturation Compression"
     },
-    codeSnippet: `// Timeline Node: Master Output
+    codeSnippet: `// Timeline Output (RCM o Ultimo Nodo Timeline)
 Input Color Space: DaVinci Wide Gamut
 Input Gamma: DaVinci Intermediate
 Output Color Space: Rec.709

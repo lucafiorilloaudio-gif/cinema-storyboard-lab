@@ -32,7 +32,7 @@ export default function StoryboardGallery({ onSelectStoryboard }) {
       const q = searchQuery.toLowerCase();
       return (
         item.title?.toLowerCase().includes(q) ||
-        item.focalLengthOn18135?.toLowerCase().includes(q) ||
+        item.focalLength?.toLowerCase().includes(q) ||
         item.howToAchieve?.toLowerCase().includes(q) ||
         item.directorNote?.toLowerCase().includes(q) ||
         item.cameraMovement?.toLowerCase().includes(q) ||
@@ -57,7 +57,7 @@ export default function StoryboardGallery({ onSelectStoryboard }) {
               Inquadrature, Movimenti & Regole Cinema
             </h2>
             <p className="mt-2 text-sm text-neutral-400 font-mono max-w-2xl">
-              Tutte le inquadrature e tecniche cinematografiche estratte dai video di regia, spiegate per la tua <strong className="text-neutral-200">Sony a6700</strong> con <strong className="text-cinema-amber">Sony E 18-135mm F3.5-5.6 OSS</strong> e il drone <strong className="text-cinema-cyan">DJI Mini 5 Pro</strong>.
+              Tutte le inquadrature e tecniche cinematografiche estratte dai video di regia, spiegate per il tuo <strong className="text-neutral-200">iPhone 16 Pro</strong> (Normal SDR • ottiche 0.5x–5x) e il drone <strong className="text-cinema-cyan">DJI Mini 5 Pro</strong>.
             </p>
           </div>
 
@@ -77,7 +77,7 @@ export default function StoryboardGallery({ onSelectStoryboard }) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cerca per inquadratura, focale 18-135mm (es. 18mm, 50mm, 135mm), movimento, regola, bokeh, o parola chiave..."
+              placeholder="Cerca per inquadratura, focale iPhone/Drone (es. 0.5x, 1x, 2x, 5x), movimento, regola, bokeh, o parola chiave..."
               className="w-full pl-10 pr-10 py-3 rounded-xl bg-carbon-900/90 border border-carbon-800 text-neutral-100 placeholder-neutral-500 text-sm font-mono focus:outline-none focus:border-cinema-amber focus:ring-1 focus:ring-cinema-amber transition"
             />
             {searchQuery && (
@@ -225,7 +225,7 @@ export default function StoryboardGallery({ onSelectStoryboard }) {
                     </div>
                   </div>
 
-                  {/* Card Content & Sony 18-135mm Setup Info */}
+                  {/* Card Content & iPhone / Drone Setup Info */}
                   <div className="p-4 sm:p-5 flex-grow flex flex-col justify-between">
                     <div>
                       {/* Category Label */}
@@ -252,15 +252,15 @@ export default function StoryboardGallery({ onSelectStoryboard }) {
                       )}
                     </div>
 
-                    {/* Practical Guide on Sony E 18-135mm OSS */}
+                    {/* Practical Guide on iPhone 16 Pro / Drone */}
                     <div className="mt-4 pt-3 border-t border-carbon-800/80 space-y-2">
                       <div className="flex items-center justify-between text-xs font-mono">
                         <span className="text-neutral-500 flex items-center gap-1">
                           <Camera className="w-3 h-3 text-cinema-amber" />
-                          <span>Focale 18-135:</span>
+                          <span>Focale Camera:</span>
                         </span>
                         <span className="text-cinema-amber font-semibold truncate max-w-[160px] text-right">
-                          {sb.focalLengthOn18135 || '18-135mm'}
+                          {sb.focalLength || '1x (24-35mm)'}
                         </span>
                       </div>
 

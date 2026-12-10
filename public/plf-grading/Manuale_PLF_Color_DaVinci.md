@@ -1,7 +1,7 @@
 # PLF Color v1.0 — Manuale Operativo per DaVinci Resolve
 **Autore:** PLF Film Lab (Pier Luca Fiorillo)  
 **Ispirato al Workflow Pro 6-Step:** Color Management → RGB Parade Balance → Waveform Contrast → Color Boost & Chroma Warp → Complementary Teal & Orange (+ Pure Blacks) → Soft Power Window  
-**Setup Hardware:** Sony Alpha 6700 (`S-Log3 / S-Gamut3.Cine`, `S-Cinetone`) + DJI Mini 5 Pro (`D-Log M 10-bit`, `HLG`)  
+**Setup Hardware:** iPhone 16 Pro (`Normal Video SDR Rec.709` — NO Apple Log, NO HDR) + DJI Mini 5 Pro (`D-Log M 10-bit`, `HLG`)  
 **Tecnologia:** OpenFX 1.4 64-bit, NVIDIA CUDA JIT (**258 FPS in 4K UHD** — 3.87 ms/frame)
 
 ---
@@ -15,7 +15,7 @@ Riavvia DaVinci Resolve, vai nella pagina **Color** > **Effects** > **OpenFX > F
 ## 2. I 6 Step Integrati nell'Inspector di PLF Color
 
 ### Step 1 — `1. Color Management`
-- **`Camera Input`**: seleziona `Sony a6700 - S-Log3 / S-Gamut3.Cine` oppure `DJI Mini 5 Pro - D-Log M (10-bit)` (oppure `DaVinci Wide Gamut / Intermediate` se usi già il Color Management di progetto).
+- **`Camera Input`**: seleziona `Rec.709 / Gamma 2.4 (iPhone 16 Pro Normal SDR)` oppure `DJI Mini 5 Pro - D-Log M (10-bit)` (oppure `DaVinci Wide Gamut / Intermediate` se usi già il Color Management di progetto).
 - **`Output Color Space`**: lascia `Rec.709-A (Web / Social / Mac)` per avere colori coerenti su YouTube, Instagram, iPhone e Mac, oppure scegli `Rec.709 (Gamma 2.4 Cinema)` per proiezione/TV.
 - **`Tone Mapping`**: `DaVinci Filmic Roll-Off` gestisce automaticamente la compressione morbida delle alte luci dal Log al display.
 

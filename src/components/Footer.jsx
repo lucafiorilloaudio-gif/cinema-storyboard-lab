@@ -22,7 +22,7 @@ export default function Footer() {
 
         {/* Center Credits */}
         <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-neutral-400">
-          <span>Sony a6700 (S-Log3)</span>
+          <span>iPhone 16 Pro (SDR Rec.709)</span>
           <span>•</span>
           <span>DJI Mini 5 Pro (D-Log M)</span>
           <span>•</span>

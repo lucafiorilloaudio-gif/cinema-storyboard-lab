@@ -3,7 +3,7 @@ import { Film, Camera, Clapperboard, Music, Sliders, Sparkles, Cpu, ExternalLink
 
 export default function Navbar({ activeSection, setActiveSection }) {
   const navItems = [
-    { id: 'setup', label: 'Camera & Drone', icon: Camera },
+    { id: 'setup', label: 'iPhone & Drone', icon: Camera },
     { id: 'plf-grading', label: 'PLF Grading OFX', icon: Cpu },
     { id: 'lut-workflow', label: 'LUTs & DaVinci', icon: Sparkles },
     { id: 'calculator', label: 'Calcolatore', icon: Sliders },
@@ -24,11 +24,11 @@ export default function Navbar({ activeSection, setActiveSection }) {
             <div className="font-mono text-sm font-semibold tracking-wider text-neutral-100 flex items-center gap-2">
               CINEMA STORYBOARD LAB
               <span className="hidden sm:inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-cinema-amber/10 text-cinema-amber border border-cinema-amber/30">
-                PRO RIG
+                DUAL CAM
               </span>
             </div>
             <div className="text-[11px] text-neutral-400 font-mono">
-              Sony a6700 • DJI Mini 5 Pro • Denis Villeneuve & Christopher Nolan
+              iPhone 16 Pro • DJI Mini 5 Pro • Denis Villeneuve & Christopher Nolan
             </div>
           </div>
         </div>

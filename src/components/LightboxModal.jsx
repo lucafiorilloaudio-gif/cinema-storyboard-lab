@@ -197,11 +197,11 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
             </div>
           )}
 
-          {/* Core Instruction: Come si ottiene con la Sony a6700 + 18-135mm */}
+          {/* Core Instruction: Come si ottiene con iPhone 16 Pro + DJI Mini 5 Pro */}
           <div className="p-4 rounded-xl bg-carbon-950 border border-cinema-amber/50 space-y-2 glow-amber">
             <div className="text-xs font-mono text-cinema-amber flex items-center gap-1.5 font-bold">
               <HelpCircle className="w-4 h-4" />
-              <span>GUIDA SONY A6700 + OBIETTIVO 18-135MM:</span>
+              <span>GUIDA IPHONE 16 PRO (NORMAL SDR):</span>
             </div>
             <p className="text-xs text-neutral-200 leading-relaxed font-sans">
               {storyboard.howToAchieve}
@@ -227,14 +227,14 @@ export default function LightboxModal({ storyboard, onClose, onPrev, onNext }) {
               <Aperture className="w-4 h-4 text-cinema-amber shrink-0 mt-0.5" />
               <div>
                 <div className="text-neutral-400 text-[10px] uppercase">GHIERA ZOOM & DIAFRAMMA</div>
-                <div className="text-neutral-100 font-semibold">{storyboard.focalLengthOn18135} • {storyboard.aperture}</div>
+                <div className="text-neutral-100 font-semibold">{storyboard.focalLength} • {storyboard.aperture}</div>
               </div>
             </div>
 
             <div className="flex items-start gap-3 p-2.5 rounded-lg bg-carbon-850 border border-carbon-800">
               <Camera className="w-4 h-4 text-cinema-cyan shrink-0 mt-0.5" />
               <div>
-                <div className="text-neutral-400 text-[10px] uppercase">ISO & SHUTTER (S-LOG3 10-BIT)</div>
+                <div className="text-neutral-400 text-[10px] uppercase">PROFILO &amp; SHUTTER (REC.709 / D-LOG M)</div>
                 <div className="text-neutral-100 font-semibold">{storyboard.isoSetting} • Shutter {storyboard.shutter}</div>
               </div>
             </div>

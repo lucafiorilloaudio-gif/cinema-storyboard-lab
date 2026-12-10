@@ -1,6 +1,6 @@
 # PLF Grading v1.1 — Manuale Operativo per DaVinci Resolve (Full CST Edition)
 **Autore:** PLF Film Lab (Pier Luca Fiorillo)  
-**Setup Hardware:** Sony Alpha 6700 (ottica 18-135mm OSS) + DJI Mini 5 Pro  
+**Setup Hardware:** iPhone 16 Pro (Normal Video SDR Rec.709 — ottiche 0.5x/1x/2x/5x) + DJI Mini 5 Pro (`D-Log M 10-bit`)  
 **Tecnologia:** OpenFX 1.4 a 64-bit, accelerazione nativa NVIDIA CUDA JIT (Full DaVinci CST + Film Emulation)
 
 ---
@@ -11,9 +11,9 @@
 A differenza delle normali LUT o dei plugin generici, PLF Grading integra un **Color Space Transform (CST) completo al 100%** con tutte le voci di DaVinci Resolve e l'intera catena cinematografica a **32-bit float** direttamente sulla GPU NVIDIA:
 
 1. **Color Space Transform (CST) Completo:** Tutte le impostazioni del CST nativo di DaVinci Resolve:
-   - **Input / Output Color Space** (22 spazi colore CIE 1931 verificati: Sony S-Gamut3.Cine, Sony S-Gamut3, Rec.709, Rec.2020, DaVinci Wide Gamut, DJI D-Gamut, ARRI Wide Gamut 3/4, REDWideGamutRGB, Apple Wide Gamut, BMD Gen 4/5, Canon, Panasonic, Fuji, ACES AP0/AP1, P3-D65/DCI, sRGB, XYZ)
-   - **Input / Output Gamma** (25 curve: Sony S-Log3/S-Log2, Gamma 2.4/2.2/2.6, Rec.709, sRGB, Linear, DaVinci Intermediate, DJI D-Log M/D-Log, Rec.2100 HLG/ST2084 PQ, Apple Log, ARRI LogC3/C4, RED Log3G10, BMD Film Gen 5, Canon Log 2/3, V-Log, F-Log/F-Log2, Cineon)
-   - **Pulsante `Swap`** per invertire al volo Input e Output + **Camera Quick Preset** (1 click per Sony a6700, DJI Mini 5 Pro, DaVinci Wide Gamut, ecc.)
+   - **Input / Output Color Space** (22 spazi colore CIE 1931 verificati: Rec.709, Rec.2020, DaVinci Wide Gamut, DJI D-Gamut, ARRI Wide Gamut 3/4, REDWideGamutRGB, BMD Gen 4/5, Canon, Panasonic, Fuji, ACES AP0/AP1, P3-D65/DCI, sRGB, XYZ)
+   - **Input / Output Gamma** (25 curve: Gamma 2.4/2.2/2.6, Rec.709, sRGB, Linear, DaVinci Intermediate, DJI D-Log M/D-Log, Rec.2100 HLG/ST2084 PQ, ARRI LogC3/C4, RED Log3G10, BMD Film Gen 5, Canon Log 2/3, V-Log, F-Log/F-Log2, Cineon)
+   - **Pulsante `Swap`** per invertire al volo Input e Output + **Camera Quick Preset** (1 click per iPhone 16 Pro Normal SDR, DJI Mini 5 Pro, DaVinci Wide Gamut, ecc.)
    - **Tone Mapping:** `Tone Mapping Method` (None, Simple, Luminance Mapping, DaVinci, Saturation Preserving), `Use Custom Max. Input`, `Max. Input (nits)`, `Use Custom Max. Output`, `Max. Output (nits)`, `Adaptation` (default 9.00)
    - **Gamut Mapping:** `Gamut Mapping Method` (None, Saturation Compression con Knee/Max, Reference Gamut Compression ACES con %)
    - **Advanced:** `Use HDR Standard Conversion`, `Use HDR 203 Nits Diffuse White`, `Apply Forward OOTF`, `Apply Inverse OOTF`, `Use White Point Adaptation` (Bradford).
@@ -60,13 +60,13 @@ Sul tuo Desktop trovi il file:
 ### Passo 2: Imposta il Color Space Transform (Gruppo 1. Color Space Transform)
 Nell'Inspector di PLF Grading trovi ora **tutte le voci complete del Color Space Transform (CST)** di DaVinci Resolve:
 - **Impostazione Manuale CST (come nel CST di Resolve):**
-  - `Input Color Space`: es. `Sony S-Gamut3.Cine` (oppure `DaVinci Wide Gamut`, `Rec.709`, `Rec.2020`, `DJI D-Gamut`, ecc.)
-  - `Input Gamma`: es. `Sony S-Log3` (oppure `DJI D-Log M`, `DaVinci Intermediate`, `Rec.2100 HLG`, ecc.)
+  - `Input Color Space`: es. `Rec.709` (per iPhone 16 Pro Normal SDR) oppure `DJI D-Gamut`, `DaVinci Wide Gamut`, `Rec.2020`, ecc.
+  - `Input Gamma`: es. `Gamma 2.4` / `Rec.709` (iPhone Normal SDR) oppure `DJI D-Log M`, `DaVinci Intermediate`, `Rec.2100 HLG`, ecc.
   - `Output Color Space`: `Rec.709` (o `DaVinci Wide Gamut` se lavori in DWG)
   - `Output Gamma`: `Gamma 2.4` (o `Gamma 2.2` / `DaVinci Intermediate`)
   - Pulsante **`Swap`**: scambia istantaneamente Input e Output Color Space/Gamma.
   - Sottosezioni **`Tone Mapping`** (`DaVinci`, `Adaptation 9.00`, `Max. Input/Output nits`), **`Gamut Mapping`** (`None`, `Saturation Compression`, `Reference Gamut Compression ACES`) e **`Advanced`** (`Forward/Inverse OOTF`, `White Point Adaptation`, `HDR 203 Nits`).
-- **Oppure usa `Camera Quick Preset` (1-Click):** seleziona subito `Sony a6700 - S-Log3 / S-Gamut3.Cine -> Rec.709`, `DJI Mini 5 Pro - D-Log M -> Rec.709`, `Sony S-Log3 -> DaVinci Wide Gamut / DI`, ecc. per compilare in automatico tutte e 4 le voci del CST!
+- **Oppure usa `Camera Quick Preset` (1-Click):** seleziona subito `iPhone 16 Pro (Normal SDR Rec.709) -> DWG`, `DJI Mini 5 Pro - D-Log M -> Rec.709`, `DJI Mini 5 Pro - D-Log M -> DaVinci Wide Gamut / DI`, ecc. per compilare in automatico tutte e 4 le voci del CST!
 
 ### Passo 3: Scegli il Look (Gruppo 2. Creative Look)
 - Seleziona il preset artistico desiderato:

@@ -76,7 +76,7 @@ export default function App() {
         {/* Section 1: Camera & Drone Setup & Shutter Calculator */}
         <CameraCalculator />
 
-        {/* Section 1.5: 3D LUTs, Sony a6700 On-Set & DaVinci Resolve 5 Nodes */}
+        {/* Section 1.5: 3D LUTs Rec.709, Dual-Camera RCM & DaVinci Resolve 5 Nodes */}
         <LutWorkflowSection />
 
         {/* Section 1.8: PLF Grading OpenFX Suite, GPU Color Science & DaVinci Manual */}

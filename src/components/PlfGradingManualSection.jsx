@@ -21,13 +21,13 @@ export default function PlfGradingManualSection() {
       num: '01',
       title: 'Aggiungi il Nodo in DaVinci Resolve',
       badge: 'Color Page',
-      desc: 'Sulla timeline della pagina Color, seleziona la clip registrata in S-Log3 (Sony a6700) o D-Log M (DJI Mini 5 Pro) e premi Alt + S per creare un nuovo nodo seriale. Dal pannello Effects in alto a destra, trascina "PLF Grading" (sotto la libreria OpenFX > PLF Film Lab) sul nodo appena creato.'
+      desc: 'Sulla timeline della pagina Color, seleziona la clip girata con iPhone 16 Pro (Normal SDR Rec.709) o con DJI Mini 5 Pro (D-Log M) e premi Alt + S per creare un nuovo nodo seriale. Dal pannello Effects in alto a destra, trascina "PLF Grading" (sotto la libreria OpenFX > PLF Film Lab) sul nodo appena creato.'
     },
     {
       num: '02',
       title: 'Configura il Color Space Transform (CST Completo)',
       badge: 'Full DaVinci CST',
-      desc: 'Nell\'Inspector di PLF Grading, la sezione "1. Color Space Transform" replica tutte le voci del CST nativo di DaVinci Resolve: Input/Output Color Space (22 gamut tra cui Sony S-Gamut3.Cine, DaVinci Wide Gamut, DJI D-Gamut, Rec.709/2020), Input/Output Gamma (25 curve: S-Log3, D-Log M, DaVinci Intermediate, Gamma 2.4/2.2, HLG, PQ), pulsante Swap, Camera Quick Preset, Tone Mapping (DaVinci, Adaptation 9.00, Max Input/Output nits), Gamut Mapping (Saturation / ACES) e Advanced (Forward/Inverse OOTF, White Point Adaptation).'
+      desc: 'Nell\'Inspector di PLF Grading, la sezione "1. Color Space Transform" replica tutte le voci del CST nativo di DaVinci Resolve: Input/Output Color Space (22 gamut tra cui Rec.709, DaVinci Wide Gamut, DJI D-Gamut, Rec.2020, ACES), Input/Output Gamma (25 curve: DJI D-Log M, Gamma 2.4/2.2, DaVinci Intermediate, Rec.709, HLG, PQ), pulsante Swap, Camera Quick Preset, Tone Mapping (DaVinci, Adaptation 9.00, Max Input/Output nits), Gamut Mapping (Saturation / ACES) e Advanced (Forward/Inverse OOTF, White Point Adaptation).'
     },
     {
       num: '03',
@@ -58,7 +58,7 @@ export default function PlfGradingManualSection() {
     {
       icon: Camera,
       title: 'CST Completo (Tutte le Voci DaVinci)',
-      desc: '22 Color Space e 25 Gamma (Sony S-Log3, DJI D-Log M, DaVinci Wide Gamut/DI, ARRI, RED, ACES), Swap, Tone Mapping (DaVinci Adaptation 9.00, Max nits), Gamut Mapping e Advanced OOTF/White Point.'
+      desc: '22 Color Space e 25 Gamma (Rec.709, DJI D-Log M, DaVinci Wide Gamut/DI, ARRI, RED, ACES), Swap, Tone Mapping (DaVinci Adaptation 9.00, Max nits), Gamut Mapping e Advanced OOTF/White Point.'
     },
     {
       icon: Sparkles,
@@ -68,7 +68,7 @@ export default function PlfGradingManualSection() {
     {
       icon: Layers,
       title: 'Libreria LUT Dinamica & Auto-Detect',
-      desc: 'Integra un file picker nativo Windows e monitora la cartella Documents\\PLF Grading LUTs con riconoscimento automatico dello spazio colore (S-Log3, Rec.709, Apple Log).'
+      desc: 'Integra un file picker nativo Windows e monitora la cartella Documents\\PLF Grading LUTs con LUT 3D calibrate in Rec.709 (pronte per iPhone Normal SDR e DJI D-Log M post-CST).'
     }
   ];
 
@@ -90,7 +90,7 @@ export default function PlfGradingManualSection() {
               PLF Film Lab — PLF Grading &amp; PLF Color (OpenFX)
             </h2>
             <p className="text-sm text-neutral-400 font-mono mt-2 max-w-3xl leading-relaxed">
-              Due plugin nativi OpenFX CUDA a 64-bit creati su misura per il tuo rig (<strong className="text-neutral-200">Sony a6700</strong> + <strong className="text-neutral-200">DJI Mini 5 Pro</strong>): <strong className="text-cinema-amber">PLF Grading v1.1</strong> (CST completo DaVinci + 16 Film Looks + Halation + Grana 35mm + Libreria LUT) e il nuovo <strong className="text-cinema-cyan">PLF Color v1.0</strong> (workflow pro in 6 step: Color Management Rec.709-A, RGB Parade Color Bars, Waveform Safe Contrast, Color Boost/Chroma Warp, Complementary Teal &amp; Orange con Pure Black Cleanup e Power Window circolare morbida).
+              Due plugin nativi OpenFX CUDA a 64-bit creati su misura per il tuo rig (<strong className="text-neutral-200">iPhone 16 Pro SDR</strong> + <strong className="text-neutral-200">DJI Mini 5 Pro D-Log M</strong>): <strong className="text-cinema-amber">PLF Grading v1.1</strong> (CST completo DaVinci + 16 Film Looks + Halation + Grana 35mm + Libreria LUT) e il nuovo <strong className="text-cinema-cyan">PLF Color v1.0</strong> (workflow pro in 6 step: Color Management Rec.709-A, RGB Parade Color Bars, Waveform Safe Contrast, Color Boost/Chroma Warp, Complementary Teal &amp; Orange con Pure Black Cleanup e Power Window circolare morbida).
             </p>
           </div>
 
@@ -231,7 +231,7 @@ export default function PlfGradingManualSection() {
                     Cos'è PLF Color e quando usarlo (rispetto a PLF Grading)
                   </h3>
                   <p className="text-xs text-neutral-300 leading-relaxed">
-                    <strong className="text-cinema-cyan">PLF Color</strong> è pensato per fare una <strong>color correction &amp; grading pulita, moderna e velocissima in 6 passaggi</strong> (ispirata al workflow pro con Scopes): converte il Log di Sony a6700 / DJI Mini 5 Pro in Rec.709-A pronto per YouTube/Instagram/iPhone, bilancia i canali RGB, controlla contrasto e pelle senza bruciare nulla, crea un look complementare Teal &amp; Orange con <strong>neri puri puliti</strong> e chiude con una <strong>Power Window morbida</strong> sul soggetto. Usa invece <strong className="text-cinema-amber">PLF Grading</strong> quando vuoi il CST manuale completo, pellicole chimiche (Kodak/Fuji), LUT 3D, alazione ottica e grana 35mm.
+                    <strong className="text-cinema-cyan">PLF Color</strong> è pensato per fare una <strong>color correction &amp; grading pulita, moderna e velocissima in 6 passaggi</strong> (ispirata al workflow pro con Scopes): lavora sia direttamente sulle clip Rec.709 di iPhone 16 Pro (Normal SDR) sia convertendo il D-Log M del DJI Mini 5 Pro in Rec.709-A pronto per YouTube/Instagram/iPhone, bilancia i canali RGB, controlla contrasto e pelle senza bruciare nulla, crea un look complementare Teal &amp; Orange con <strong>neri puri puliti</strong> e chiude con una <strong>Power Window morbida</strong> sul soggetto. Usa invece <strong className="text-cinema-amber">PLF Grading</strong> quando vuoi il CST manuale completo, pellicole chimiche (Kodak/Fuji), LUT 3D, alazione ottica e grana 35mm.
                   </p>
                 </div>
 
@@ -290,7 +290,7 @@ export default function PlfGradingManualSection() {
                         n: '1',
                         title: '1. Color Management',
                         scope: 'Nessuno (Setup iniziale)',
-                        body: 'Seleziona in "Camera Input" la tua camera: "Sony a6700 - S-Log3 / S-Gamut3.Cine" oppure "DJI Mini 5 Pro - D-Log M (10-bit)". Lascia "Output Color Space" su "Rec.709-A (Web / Social / Mac)" per avere colori identici su YouTube, Instagram e iPhone (oppure Gamma 2.4 per cinema/TV).'
+                        body: 'Seleziona in "Camera Input" la tua sorgente: "Rec.709 / Gamma 2.4 (iPhone 16 Pro Normal SDR)" oppure "DJI Mini 5 Pro - D-Log M (10-bit)". Lascia "Output Color Space" su "Rec.709-A (Web / Social / Mac)" per avere colori identici su YouTube, Instagram e iPhone (oppure Gamma 2.4 per cinema/TV).'
                       },
                       {
                         n: '2',
@@ -350,9 +350,9 @@ export default function PlfGradingManualSection() {
                 {/* 3 Quick Recipes */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                   <div className="p-4 rounded-xl bg-carbon-950 border border-carbon-800 space-y-1.5">
-                    <div className="text-cinema-amber font-bold">RICETTA 1 • Sony a6700 Valle / Bosco</div>
+                    <div className="text-cinema-amber font-bold">RICETTA 1 • iPhone 16 Pro (Normal SDR) Valle / Bosco</div>
                     <p className="text-[11px] text-neutral-400 leading-relaxed">
-                      Input: <code>S-Log3 / S-Gamut3.Cine</code> → Output: <code>Rec.709-A</code> → Preset: <code>Alpine Golden Hour</code> → Chroma Warp Foliage Hue <code>-15</code>, Foliage Sat <code>-12</code> → Power Window attiva.
+                      Input: <code>Rec.709 / Normal SDR</code> → Output: <code>Rec.709-A</code> → Preset: <code>Alpine Golden Hour</code> → Chroma Warp Foliage Hue <code>-15</code>, Foliage Sat <code>-12</code> → Power Window attiva.
                     </p>
                   </div>
                   <div className="p-4 rounded-xl bg-carbon-950 border border-carbon-800 space-y-1.5">
@@ -396,12 +396,12 @@ export default function PlfGradingManualSection() {
                     {
                       n: '1',
                       title: '1. Color Space Transform (Tutte le voci CST)',
-                      body: 'Contiene tutti i 22 Input/Output Color Space (Sony S-Gamut3.Cine, DaVinci Wide Gamut, DJI D-Gamut, Rec.709/2020, ARRI, RED, ACES...), tutte le 25 Input/Output Gamma (S-Log3, D-Log M, DaVinci Intermediate, Gamma 2.4/2.2, HLG, PQ...), il pulsante Swap, Camera Quick Preset (1 click per Sony/DJI/DWG), Tone Mapping (DaVinci con Adaptation 9.00 e Max Input/Output nits), Gamut Mapping (None / Saturation Compression / ACES) e Advanced (Forward/Inverse OOTF, White Point Adaptation, HDR 203 Nits).'
+                      body: 'Contiene tutti i 22 Input/Output Color Space (Rec.709, DaVinci Wide Gamut, DJI D-Gamut, Rec.2020, ARRI, RED, ACES...), tutte le 25 Input/Output Gamma (DJI D-Log M, DaVinci Intermediate, Gamma 2.4/2.2, HLG, PQ...), il pulsante Swap, Camera Quick Preset (1 click per Rec.709/DJI/DWG), Tone Mapping (DaVinci con Adaptation 9.00 e Max Input/Output nits), Gamut Mapping (None / Saturation Compression / ACES) e Advanced (Forward/Inverse OOTF, White Point Adaptation, HDR 203 Nits).'
                     },
                     {
                       n: '2',
                       title: '2. Creative Look & Libreria LUT 3D',
-                      body: 'Scegli "Neutral Cinema (Clean CST Only)" per usare PLF Grading come puro CST matematico, oppure seleziona tra 12 pellicole analitiche (Kodak 2383 D65/Warm, Portra 400, Gold 200, Fuji Eterna, Velvia, CineStill 800T, Teal & Orange, Nordic Moody, Clean Commercial, Bleach Bypass, Tri-X 400 B&W), le 2 LUT integrate aggiornate (Autumn Rust & Nolan Cinematic) oppure "User LUT Library" per pescare tutte le 10 LUT PLF_*.cube in Documents\\PLF Grading LUTs (con pulsante "+ Add .cube LUT...").'
+                      body: 'Scegli "Neutral Cinema (Clean CST Only)" per usare PLF Grading come puro CST matematico, oppure seleziona tra 12 pellicole analitiche (Kodak 2383 D65/Warm, Portra 400, Gold 200, Fuji Eterna, Velvia, CineStill 800T, Teal & Orange, Nordic Moody, Clean Commercial, Bleach Bypass, Tri-X 400 B&W), le 2 LUT integrate (Autumn Rust & Nolan Cinematic) oppure "User LUT Library" per pescare tutte le 11 LUT PLF_*_Rec709.cube in Documents\\PLF Grading LUTs (con pulsante "+ Add .cube LUT...").'
                     },
                     {
                       n: '3',
@@ -508,7 +508,7 @@ export default function PlfGradingManualSection() {
                     NUOVO PLUGIN OPENFX • PLF COLOR v1.0
                   </span>
                   <h3 className="text-lg font-mono font-bold text-neutral-100 mt-2">
-                    PLF Color — Pipeline Pro a 6 Step (Sony a6700 &amp; DJI Mini 5 Pro)
+                    PLF Color — Pipeline Pro a 6 Step (iPhone 16 Pro SDR &amp; DJI Mini 5 Pro)
                   </h3>
                 </div>
                 <span className="text-xs font-mono text-neutral-400">
@@ -518,7 +518,7 @@ export default function PlfGradingManualSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono text-xs">
                 <div className="p-3 rounded-lg bg-carbon-950 border border-carbon-800">
                   <div className="text-cinema-cyan font-bold mb-1">1. Color Management</div>
-                  <div className="text-neutral-400 text-[11px]">Sony S-Log3 / DJI D-Log M → Working Space → Output Rec.709-A (Web/Social/Mac) o Gamma 2.4.</div>
+                  <div className="text-neutral-400 text-[11px]">iPhone 16 Pro Normal SDR (Rec.709) / DJI D-Log M → Working Space → Output Rec.709-A (Web/Social/Mac) o Gamma 2.4.</div>
                 </div>
                 <div className="p-3 rounded-lg bg-carbon-950 border border-carbon-800">
                   <div className="text-cinema-cyan font-bold mb-1">2. Balance (RGB Parade)</div>
@@ -710,7 +710,7 @@ export default function PlfGradingManualSection() {
                   <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-800 font-mono text-xs space-y-1 text-neutral-400 mb-6">
                     <div>• PLF_Grading.ofx.bundle (OpenFX 1.4 Windows 64-bit)</div>
                     <div>• install_to_resolve.bat (Auto-Installer con UAC)</div>
-                    <div>• Autumn_Rust_SLog3_to_Rec709.cube & Nolan_Cinematic_SLog3_to_Rec709.cube</div>
+                    <div>• Tutte le 11 LUT Rec.709 (PLF_*_Rec709.cube) pronte in Resolve & Documenti</div>
                   </div>
                 </div>
 
@@ -809,7 +809,7 @@ export default function PlfGradingManualSection() {
                     PLF Color v1.0 — Source Code &amp; GPU Tests (.zip)
                   </h3>
                   <p className="text-xs text-neutral-300 font-mono leading-relaxed mb-4">
-                    Sorgenti completi C++17 / CUDA JIT di PLF Color con suite di test GPU (verifica 18% grey Sony S-Log3 / DJI D-Log M, Pure Black Cleanup e benchmark 4K UHD).
+                    Sorgenti completi C++17 / CUDA JIT di PLF Color con suite di test GPU (verifica Rec.709 Normal SDR / DJI D-Log M, Pure Black Cleanup e benchmark 4K UHD).
                   </p>
 
                   <div className="bg-carbon-950 p-3 rounded-lg border border-carbon-800 font-mono text-xs space-y-1 text-neutral-400 mb-6">

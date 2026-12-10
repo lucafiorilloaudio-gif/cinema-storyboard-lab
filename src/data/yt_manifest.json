@@ -2,7 +2,7 @@
   {
     "id": "MOV-01_static_shot",
     "title": "Inquadratura Fissa (Static Shot)",
-    "desc": "Camera immobile su treppiede. Lascia che sia il soggetto o l'azione a muoversi. Dà stabilità, eleganza e controllo.",
+    "desc": "Camera immobile su appoggio stabile. Lascia che sia il soggetto o l'azione a muoversi. Dà stabilità, eleganza e controllo.",
     "file": "/cinema-storyboard-lab/images/yt_frames/mov_01_static_shot.jpg",
     "video_id": "VdOj0rIRt-w",
     "video_title": "12 Movimenti di Camera da Vero Filmmaker",
@@ -56,7 +56,7 @@
   },
   {
     "id": "MOV-06_zoom_shot",
-    "title": "Lo Zoom Ottico (18-135mm)",
+    "title": "Lo Zoom Ottico (0.5x–5x)",
     "desc": "Modifica della lunghezza focale senza muovere la camera. Cambia la compressione dello sfondo; usato con parsimonia o per effetto vintage/tensione.",
     "file": "/cinema-storyboard-lab/images/yt_frames/mov_06_zoom_shot.jpg",
     "video_id": "VdOj0rIRt-w",
@@ -420,7 +420,7 @@
   {
     "id": "EXPO-03_diaframma_bokeh",
     "title": "Diaframma (Aperture) & Profondità",
-    "desc": "F/3.5-5.6 sul 18-135mm: regola quanta luce entra e controlla lo sfocato (bokeh) isolando il soggetto dallo sfondo.",
+    "desc": "Aperture f/2.2–f/2.8 su iPhone 16 Pro (0.5x–5x): controlla la luce e sfrutta il 5x per isolare il soggetto dallo sfondo.",
     "file": "/cinema-storyboard-lab/images/yt_frames/expo_03_diaframma_bokeh.jpg",
     "video_id": "r33iwr0nrjU",
     "video_title": "Esposizione Intuitiva per Filmmaker",
@@ -442,7 +442,7 @@
   {
     "id": "EXPO-05_iso_dual_base",
     "title": "ISO & Rumore del Sensore",
-    "desc": "Sulla Sony a6700 in S-Log3: usa ISO 800 per esterni giorno e ISO 2500 per la notte per avere il nero più pulito possibile.",
+    "desc": "Su iPhone 16 Pro in Normal SDR (Rec.709) usa 1x f/1.78 di notte e -0.3 EV al sole per neri puliti senza Log.",
     "file": "/cinema-storyboard-lab/images/yt_frames/expo_05_iso_dual_base.jpg",
     "video_id": "r33iwr0nrjU",
     "video_title": "Esposizione Intuitiva per Filmmaker",
@@ -453,7 +453,7 @@
   {
     "id": "EXPO-06_combinazione_set",
     "title": "Bilanciamento sul Set con Filtri ND",
-    "desc": "Come usare i filtri ND (filetto 55mm) per mantenere diaframma e shutter cinematografici sotto la luce del sole.",
+    "desc": "Come usare i filtri ND magnetici sul DJI Mini 5 Pro per mantenere shutter a 1/120s (60fps D-Log M) sotto la luce del sole.",
     "file": "/cinema-storyboard-lab/images/yt_frames/expo_06_combinazione_set.jpg",
     "video_id": "r33iwr0nrjU",
     "video_title": "Esposizione Intuitiva per Filmmaker",

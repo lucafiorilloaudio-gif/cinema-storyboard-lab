@@ -2,7 +2,7 @@
 
 > Piattaforma registica interattiva per la creazione cinematografica tra le valli orobiche e i laghi lombardi.
 
-- **Camera:** Sony Alpha 6700 (4K 10-bit 4:2:2, S-Log3 / S-Gamut3.Cine, Dual Base ISO 800/2500, Shutter 180°)
+- **Camera:** iPhone 16 Pro (Video Cinematografico Normal SDR Rec.709, 4K 24fps/60fps, Ottiche 0.5x–5x)
 - **Drone:** DJI Mini 5 Pro (4K 60fps D-Log M, Cine Mode flight paths)
 - **Visual Aesthetic:** Denis Villeneuve (*Dune*, *Blade Runner 2049*) & Christopher Nolan (*Inception*, *Oppenheimer*)
 - **Color Pipeline:** DaVinci Wide Gamut / Intermediate ➔ Rec.709 Gamma 2.4 / 2.2

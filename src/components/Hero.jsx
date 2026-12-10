@@ -27,7 +27,7 @@ export default function Hero({ onExploreStoryboards, onOpenCalculator }) {
 
             <p className="mt-6 text-base sm:text-lg text-neutral-400 font-normal leading-relaxed max-w-3xl">
               Piattaforma registica completa per la creazione cinematografica tra le valli orobiche e i laghi lombardi. 
-              Setup calibrato per <strong className="text-neutral-200">Sony a6700</strong> (S-Log3 a 10-bit), <strong className="text-neutral-200">DJI Mini 5 Pro</strong> (D-Log M 4K 60fps), 
+              Setup calibrato per <strong className="text-neutral-200">iPhone 16 Pro</strong> (Normal SDR Rec.709), <strong className="text-neutral-200">DJI Mini 5 Pro</strong> (D-Log M 4K 60fps), 
               linguaggio visivo ispirato a <span className="text-cinema-amber font-mono">Denis Villeneuve</span> e <span className="text-cinema-cyan font-mono">Christopher Nolan</span>, 
               e direzione sonora organica firmata <strong className="text-neutral-200">Laoum Studio</strong>.
             </p>
@@ -78,11 +78,11 @@ export default function Hero({ onExploreStoryboards, onOpenCalculator }) {
                 </div>
                 <div className="flex items-center justify-between p-2 rounded bg-carbon-850 border border-carbon-800">
                   <span className="text-neutral-400">Camera Gamut:</span>
-                  <span className="text-cinema-amber font-semibold">Sony S-Gamut3.Cine</span>
+                  <span className="text-cinema-amber font-semibold">Rec.709 (Normal SDR)</span>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded bg-carbon-850 border border-carbon-800">
-                  <span className="text-neutral-400">Dual Native ISO:</span>
-                  <span className="text-cinema-cyan font-semibold">800 / 2500 (Base)</span>
+                  <span className="text-neutral-400">Camera Codec:</span>
+                  <span className="text-cinema-cyan font-semibold">4K 24/60p Normal SDR</span>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded bg-carbon-850 border border-carbon-800">
                   <span className="text-neutral-400">Drone Air Space:</span>
